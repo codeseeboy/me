@@ -240,7 +240,7 @@ export const CASES: CaseStudy[] = [
       'A native Windows overlay that draws live system information straight onto the desktop — in 5.3 MB of memory, and with zero wake-ups while the screen is off.',
     media: 'desk',
     meta: [
-      { k: 'Type', v: 'Systems project · 2026' },
+      { k: 'Type', v: 'Native Windows app · 2026' },
       { k: 'Role', v: 'Sole engineer' },
       { k: 'Measured', v: '5.3 MB · 0.16% of one core' },
     ],

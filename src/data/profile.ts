@@ -6,6 +6,8 @@
 export const PROFILE = {
   name: 'Shashikant Rajput',
   role: 'AI Engineer',
+  /** The only two titles the site uses. */
+  roles: ['AI Engineer', 'Full Stack AI Developer'],
   location: 'Mumbai, India',
   timeZone: 'Asia/Kolkata',
   timeZoneLabel: 'IST',
@@ -15,11 +17,8 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/shashikant-rajput',
   linkedinHandle: 'shashikant-rajput',
 
-  /** The résumé's headline, as tags. */
-  headline: ['Generative AI', 'LLM Systems', 'Multimodal AI'],
-
   /** One sentence. What he does, stated plainly. */
-  summary: 'AI engineer building LLM systems, agentic workflows and multimodal pipelines in production.',
+  summary: 'AI Engineer and Full Stack AI Developer. I build AI products end to end — the model, the backend that serves it and the app people use.',
 
   /** The second sentence, for places with room for it. */
   scope:
@@ -36,7 +35,7 @@ export const PROFILE = {
 export interface Role {
   slug: string
   company: string
-  /** What the work was, in general terms. Employer systems and numbers stay private. */
+  /** What the work was, in general terms. Employer details and numbers stay private. */
   note: string
   title: string
   employment: string
@@ -163,8 +162,8 @@ export const CAPABILITIES: CapabilityGroup[] = [
     proof: ['non8', 'urbanfix', 'healthsuite'],
   },
   {
-    id: 'llm-systems',
-    title: 'LLM Systems',
+    id: 'llm-orchestration',
+    title: 'LLM Orchestration',
     summary: 'The layer around the model — which one to call, what it may say, and how you know it worked.',
     items: ['Model Orchestration', 'Model Routing', 'Evaluation', 'Guardrails', 'Embeddings', 'Vector Search', 'Vertex AI'],
     proof: ['non8', 'clausewise', 'trustlayer'],
@@ -205,7 +204,7 @@ export const PRINCIPLES: Principle[] = [
     evidenceSlug: 'desktop-companion',
   },
   {
-    title: 'A system should say how sure it is',
+    title: 'An answer should say how sure it is',
     body:
       'NON8 labels every answer as coming from your documents, with citations, or from general knowledge — and only claims a document when the answer actually cites one. Confidence that is not surfaced is not confidence.',
     evidence: 'NON8',

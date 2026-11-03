@@ -11,7 +11,7 @@ function DoorShow({ kind }: { kind: ShowKind }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.3)
   return (
     <div className="svc-door__film" ref={ref} aria-hidden="true">
-      <div className="svc-door__show">
+      <div className="svc-door__show studio">
         <Showcase kind={kind} live={seen} />
       </div>
     </div>

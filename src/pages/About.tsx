@@ -129,8 +129,8 @@ export default function About() {
       <div className="rows">
         <Row kicker="What I’m looking for">
           <p>
-            AI engineering where the model has to survive contact with production — LLM systems, multimodal generation,
-            retrieval and the backends underneath them. Available for full-time roles from mid-2027, and open to
+            AI engineering and full stack AI work, where the model has to survive contact with production — agents,
+            multimodal generation, retrieval and the backends underneath them. Available for full-time roles from mid-2027, and open to
             contract work before then.
           </p>
           <div className="pills">

@@ -60,7 +60,10 @@ export default function Intro() {
         <path d={LOGO_PATH} pathLength={1} />
       </svg>
       <span className="intro__count">{String(n).padStart(3, '0')}</span>
-      <span className="intro__name">Shashikant Rajput — AI Engineer</span>
+      <span className="intro__name">
+        Shashikant Rajput
+        <small>AI Engineer · Full Stack AI Developer</small>
+      </span>
     </div>
   )
 }

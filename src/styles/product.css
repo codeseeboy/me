@@ -46,37 +46,6 @@
  * Products are shot like a product photo: a white sweep lit from above, and
  * a floor that reflects the bottom of whatever stands on it.
  */
-.pp-studio {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(60% 50% at 50% 28%, #fff, rgb(255 255 255 / 0%) 72%),
-    linear-gradient(180deg, #f8f8fa 0%, #f2f2f5 58%, #eaeaef 100%);
-}
-
-/* The floor: a sheen that brightens toward the viewer. */
-.pp-studio::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 78%;
-  bottom: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 2.5%), rgb(255 255 255 / 55%));
-  pointer-events: none;
-}
-
-.pp-studio .stage__inner {
-  top: 46%;
-  -webkit-box-reflect: below 4px linear-gradient(transparent 76%, rgb(0 0 0 / 13%));
-}
-
-/* Cropped to a phone, the device fills the box: no floor to reflect on. */
-.pp-studio .stage__inner--crop {
-  top: 50%;
-  -webkit-box-reflect: none;
-}
-
 /* ---------- Cover ---------- */
 
 .pp-cover .case-inner {
@@ -329,24 +298,13 @@
   font-family: var(--sans);
 }
 
-/* The product sits in the studio, inside the site's double frame. */
+/* The product sits in the studio (light, floor, contact shadow: .studio in
+   styles.css), inside the site's double frame. */
 .product-page .scrolly__box {
   margin: 11px;
   border: 1px solid var(--line);
   outline: 1px solid var(--line);
   outline-offset: 10px;
-  overflow: hidden;
-  background:
-    radial-gradient(60% 50% at 50% 28%, #fff, rgb(255 255 255 / 0%) 72%),
-    linear-gradient(180deg, #f8f8fa 0%, #f2f2f5 58%, #eaeaef 100%);
-}
-
-.product-page .scrolly__box .stage__inner {
-  -webkit-box-reflect: below 4px linear-gradient(transparent 78%, rgb(0 0 0 / 12%));
-}
-
-.product-page .scrolly__box .stage__inner--crop {
-  -webkit-box-reflect: none;
 }
 
 /* ---------- Features, one per framed panel ---------- */

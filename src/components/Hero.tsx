@@ -5,9 +5,12 @@ import { PROFILE } from '../data/profile'
 // Three.js is the heaviest thing on the site; it loads after first paint.
 const HeroRing = lazy(() => import('./HeroRing'))
 
-const WORDS = ['AI', 'ML', 'LLM', 'SYSTEMS']
-const ANCHOR = 'ENGINEER'
-const CAPTIONS: [string, string] = ['BUILDS PRODUCTS END TO END', 'OFFLINE AI / AGENTS / SYSTEMS']
+// The two titles, each split where a phone breaks it onto two lines.
+const PHRASES: [string, string][] = [
+  ['AI', 'ENGINEER'],
+  ['FULL STACK', 'AI DEVELOPER'],
+]
+const CAPTIONS: [string, string] = ['BUILDS PRODUCTS END TO END', 'FROM THE MODEL TO THE APP']
 
 export default function Hero() {
   const jump = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -22,11 +25,11 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       {/* The canvas title is decorative; this is the real one. */}
       <h1 className="sr-only" id="hero-title">
-        {PROFILE.name} — AI / ML engineer. {PROFILE.summary}
+        {PROFILE.name}. {PROFILE.summary}
       </h1>
 
       <Suspense fallback={<div className="ring" />}>
-        <HeroRing words={WORDS} anchor={ANCHOR} captions={CAPTIONS} />
+        <HeroRing phrases={PHRASES} captions={CAPTIONS} />
       </Suspense>
 
       <img

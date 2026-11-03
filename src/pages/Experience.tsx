@@ -89,7 +89,7 @@ function Timeline() {
  * One framed panel per role.
  * ---------------------------------------------------------------- */
 
-/** The role as a poster: when, for how long, and what kind of work — nothing about the employer's systems. */
+/** The role as a poster: when, for how long, and what kind of work — nothing about the employer's internals. */
 function RolePoster({ r }: { r: Role }) {
   const [m, y] = monthLabel(r.from).split(' ')
   return (
@@ -160,7 +160,7 @@ export default function Experience() {
       <PageCover
         kicker="Career"
         title="Experience"
-        lede="Three roles, from serverless backends to multimodal generation. Employer systems stay private — my own products are on the Work page."
+        lede="Three roles, from serverless backends to multimodal generation. Employer work stays private — my own products are on the Work page."
         tags={['#AI-Engineering', '#Computer-Vision', '#Backend']}
       />
 

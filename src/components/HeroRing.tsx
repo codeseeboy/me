@@ -152,47 +152,41 @@ function drawStrip(
   x.restore()
 }
 
-const TITLE_W = 3072
-const TITLE_H = 300
+// Two-thirds of the old size: the strip is re-uploaded on every typed letter.
+const TITLE_W = 2048
+const TITLE_H = 200
+const TITLE_PX = 167
 
 /**
- * Paints the title. The layout is measured on the *full* word, so the
- * phrase stays centred while the word types in letter by letter instead
- * of sliding around, and a short word never leaves the title lopsided.
+ * Paints one line of the title. The layout is measured on the *full* line,
+ * so it stays centred while the letters type in instead of sliding around.
+ * `scale` shrinks the whole line evenly, keeping its baseline.
  */
 function drawTitle(
   canvas: HTMLCanvasElement,
-  opts: { typed: string; full: string; anchor?: string; outline: boolean; font: string; size: number },
+  opts: { typed: string; full: string; outline: boolean; font: string; scale: number },
 ) {
   const x = canvas.getContext('2d')!
   x.clearRect(0, 0, canvas.width, canvas.height)
   x.font = opts.font
   x.textBaseline = 'alphabetic'
 
-  const wFull = opts.full ? x.measureText(opts.full).width : 0
-  const gap = opts.anchor && opts.full ? opts.size * 0.34 : 0
-  const wAnchor = opts.anchor ? x.measureText(opts.anchor).width : 0
-  const total = wFull + gap + wAnchor
-  const max = canvas.width - 40
-  const sx = total > max ? max / total : 1
-  const left = (canvas.width - total * sx) / 2
+  const total = opts.full ? x.measureText(opts.full).width : 0
+  const k = Math.min(opts.scale, (canvas.width - 40) / Math.max(1, total))
+  const left = (canvas.width - total * k) / 2
 
   x.save()
   x.translate(left, canvas.height * 0.86)
-  x.scale(sx, 1)
+  x.scale(k, k)
   if (opts.typed) {
     if (opts.outline) {
-      x.lineWidth = 5
+      x.lineWidth = 3.5
       x.strokeStyle = '#000'
       x.strokeText(opts.typed, 0, 0)
     } else {
       x.fillStyle = '#000'
       x.fillText(opts.typed, 0, 0)
     }
-  }
-  if (opts.anchor) {
-    x.fillStyle = '#000'
-    x.fillText(opts.anchor, wFull + gap, 0)
   }
   x.restore()
 }
@@ -240,17 +234,17 @@ function textureOf(canvas: HTMLCanvasElement) {
 
 const R = 6.2 // card cylinder
 const RT = 5.7 // title cylinder, just in front of the cards
-const SLOTS = 14
+// One slot per product, so no screen appears twice in view.
+const SLOTS = RING.length
 const CARD_WW = 2.35
 const CARD_HH = CARD_WW * (CARD_H / CARD_W)
 
 export default function HeroRing({
-  words,
-  anchor,
+  phrases,
   captions,
 }: {
-  words: string[]
-  anchor: string
+  /** Each title as [first line, second line]; wide screens join them. */
+  phrases: [string, string][]
   captions: [string, string]
 }) {
   const host = useRef<HTMLDivElement>(null)
@@ -349,7 +343,7 @@ export default function HeroRing({
         return { canvas, tex, mesh }
       }
 
-      // Wide screens: the whole phrase on line one. Phones: word, then anchor.
+      // Wide screens: the whole title on line one. Phones: its two halves.
       const lineOne = mkStrip(TITLE_H, TITLE_W)
       const lineTwo = mkStrip(TITLE_H, TITLE_W)
       const capL = mkStrip(140)
@@ -357,7 +351,7 @@ export default function HeroRing({
 
       let narrow = false
 
-      const titleFont = () => `400 250px ${DISPLAY}`
+      const titleFont = () => `400 ${TITLE_PX}px ${DISPLAY}`
       const capFont = `600 78px ${SANS}`
 
       const paintCaps = () => {
@@ -367,27 +361,36 @@ export default function HeroRing({
         capR.tex.needsUpdate = true
       }
 
-      /* ---- Typing the rotating word ---- */
+      /* ---- Typing the rotating title ---- */
+      const joined = (i: number) => phrases[i].join(' ')
       let wordIndex = 0
-      let typed = words[0].length
+      let typed = joined(0).length
       let phase: 'hold' | 'erase' | 'type' = 'hold'
       let phaseAt = performance.now()
 
+      // A long title is set smaller rather than running into the edges of the ring.
+      const measurer = document.createElement('canvas').getContext('2d')!
+      const widthOf = (t: string) => {
+        measurer.font = titleFont()
+        return measurer.measureText(t).width
+      }
+      const WIDE_MAX = 1200
+      const NARROW_MAX = 733
+
       const paintWord = () => {
-        const full = words[wordIndex]
-        const base = {
-          typed: full.slice(0, typed),
-          full,
-          outline: phase === 'type' && typed < full.length,
-          font: titleFont(),
-          size: 250,
-        }
+        const [a, b] = phrases[wordIndex]
+        const full = joined(wordIndex)
+        const outline = phase === 'type' && typed < full.length
+        const font = titleFont()
         if (narrow) {
-          drawTitle(lineOne.canvas, base)
-          drawTitle(lineTwo.canvas, { typed: '', full: '', anchor, outline: false, font: titleFont(), size: 250 })
+          // Both lines share one size; the typing fills the first, then the second.
+          const scale = Math.min(1, NARROW_MAX / Math.max(widthOf(a), widthOf(b)))
+          drawTitle(lineOne.canvas, { typed: a.slice(0, typed), full: a, outline, font, scale })
+          drawTitle(lineTwo.canvas, { typed: b.slice(0, Math.max(0, typed - a.length - 1)), full: b, outline, font, scale })
           lineTwo.tex.needsUpdate = true
         } else {
-          drawTitle(lineOne.canvas, { ...base, anchor })
+          const scale = Math.min(1, WIDE_MAX / widthOf(full))
+          drawTitle(lineOne.canvas, { typed: full.slice(0, typed), full, outline, font, scale })
         }
         lineOne.tex.needsUpdate = true
       }
@@ -395,7 +398,7 @@ export default function HeroRing({
       const stepTyping = (now: number) => {
         if (reduce) return
         const since = now - phaseAt
-        if (phase === 'hold' && since > 2600) {
+        if (phase === 'hold' && since > 3400) {
           phase = 'erase'
           phaseAt = now
         } else if (phase === 'erase' && since > 55) {
@@ -403,15 +406,15 @@ export default function HeroRing({
           typed -= 1
           if (typed <= 0) {
             typed = 0
-            wordIndex = (wordIndex + 1) % words.length
+            wordIndex = (wordIndex + 1) % phrases.length
             phase = 'type'
           }
           paintWord()
         } else if (phase === 'type' && since > 95) {
           phaseAt = now
           typed += 1
-          if (typed >= words[wordIndex].length) {
-            typed = words[wordIndex].length
+          if (typed >= joined(wordIndex).length) {
+            typed = joined(wordIndex).length
             phase = 'hold'
           }
           paintWord()
@@ -423,7 +426,7 @@ export default function HeroRing({
         const w = el.clientWidth
         const h = el.clientHeight
         if (!w || !h) return
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
         renderer.setSize(w, h, false)
         camera.aspect = w / h
         narrow = w / h < 0.9
@@ -447,10 +450,11 @@ export default function HeroRing({
 
         // Both lines are centred on the axis, so the title sits in the middle of the screen.
         if (narrow) {
-          replace(lineOne.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 1.3, top + 1.3 + titleH, 96))
-          replace(lineTwo.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 0.15, top + 0.15 + titleH, 96))
+          replace(lineOne.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 1.46, top + 1.46 + titleH, 96))
+          replace(lineTwo.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 0.31, top + 0.31 + titleH, 96))
         } else {
-          replace(lineOne.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 0.02, top + 0.02 + titleH, 96))
+          // Raised a little so the figure's head never covers a letter.
+          replace(lineOne.mesh, arcStrip(RT, -arc / 2, arc / 2, top + 0.16, top + 0.16 + titleH, 96))
         }
         lineTwo.mesh.visible = narrow
 
@@ -486,12 +490,27 @@ export default function HeroRing({
       let last = performance.now()
       let covered = false
 
+      // Covered once the work stack's top passes 90px from the top of the screen.
+      // An observer on that band, so scrolling never forces a layout here.
       const stack = document.getElementById('work')
-      const onScroll = () => {
-        covered = stack ? stack.getBoundingClientRect().top < 90 : false
-        if (!covered && !raf) raf = requestAnimationFrame(frame)
+      let io: IntersectionObserver | null = null
+      const watch = () => {
+        io?.disconnect()
+        if (!stack) return
+        io = new IntersectionObserver(
+          ([e]) => {
+            covered = e.isIntersecting || e.boundingClientRect.bottom < 0
+            if (!covered && !raf) {
+              last = performance.now()
+              raf = requestAnimationFrame(frame)
+            }
+          },
+          { rootMargin: `0px 0px -${Math.max(0, window.innerHeight - 90)}px 0px` },
+        )
+        io.observe(stack)
       }
-      window.addEventListener('scroll', onScroll, { passive: true })
+      watch()
+      window.addEventListener('resize', watch)
 
       const frame = (now: number) => {
         raf = 0
@@ -540,7 +559,8 @@ export default function HeroRing({
         cancelAnimationFrame(raf)
         ro.disconnect()
         window.removeEventListener('pointermove', onPointer)
-        window.removeEventListener('scroll', onScroll)
+        io?.disconnect()
+        window.removeEventListener('resize', watch)
         document.removeEventListener('visibilitychange', onVisible)
         for (const s of [lineOne, lineTwo, capL, capR]) s.mesh.geometry.dispose()
         for (const d of disposables) d.dispose()
@@ -554,7 +574,7 @@ export default function HeroRing({
       disposed = true
       cleanup()
     }
-  }, [words, anchor, captions])
+  }, [phrases, captions])
 
   return <div className="ring" ref={host} />
 }

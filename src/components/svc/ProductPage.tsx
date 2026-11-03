@@ -68,7 +68,7 @@ function FilmButton({ film }: { film: Film }) {
 
 /** A white photo studio: soft top light, and a glossy floor that reflects what stands on it. */
 export function Studio({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`pp-studio ${className}`.trim()}>{children}</div>
+  return <div className={`studio ${className}`.trim()}>{children}</div>
 }
 
 /** The cover, framed like a gallery panel: the product running on the left, what it is on the right. */

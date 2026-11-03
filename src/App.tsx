@@ -29,11 +29,11 @@ function meta(path: string): { title: string; description: string } {
   }
   switch (path) {
     case '/':
-      return { title: `${SITE} — AI Engineer`, description: `${PROFILE.summary} ${PROFILE.scope}` }
+      return { title: `${SITE} — AI Engineer & Full Stack AI Developer`, description: `${PROFILE.summary} ${PROFILE.scope}` }
     case '/about':
       return {
         title: `About · ${SITE}`,
-        description: 'AI engineer building LLM systems, agentic workflows and multimodal pipelines. Recognition, teaching, and how I work.',
+        description: 'AI Engineer and Full Stack AI Developer. Recognition, teaching, and how I work.',
       }
     case '/experience':
       return {
@@ -43,10 +43,10 @@ function meta(path: string): { title: string; description: string } {
     case '/skills':
       return {
         title: `Skills · ${SITE}`,
-        description: 'Generative AI, model engineering, LLM systems, backend and data — grouped the way the work is divided.',
+        description: 'Generative AI, model engineering, LLM orchestration, backend and data — grouped the way the work is divided.',
       }
     case '/resume':
-      return { title: `Résumé · ${SITE}`, description: `Curriculum vitae for ${SITE}, AI/ML engineer in Mumbai.` }
+      return { title: `Résumé · ${SITE}`, description: `Curriculum vitae for ${SITE}, AI Engineer and Full Stack AI Developer in Mumbai.` }
     case '/services':
       return {
         title: `Services · ${SITE}`,

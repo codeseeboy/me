@@ -542,6 +542,7 @@ button {
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-2);
+  text-wrap: pretty;
 }
 
 .case-tags,
@@ -647,7 +648,7 @@ button {
   left: 50%;
   bottom: 6%;
   z-index: 2;
-  height: 80%;
+  height: 74%;
   width: auto;
   max-width: none;
   transform: translateX(-50%);
@@ -713,7 +714,7 @@ button {
 
 @media (max-aspect-ratio: 9/10) {
   .hero__character {
-    height: 68%;
+    height: 65%;
     bottom: 5%;
   }
 }
@@ -898,6 +899,67 @@ button {
 .is-seen .case-media {
   opacity: 1;
   translate: 0 0;
+}
+
+/* ---- The studio: a lit white sweep the product stands in ----
+   Soft light from above, a floor that brightens toward the viewer, and a
+   faint reflection of the product on it. Shared by the gallery, the case
+   pages, the service doors and the product pages. */
+
+/* One seamless sweep, like a photo studio's curved backdrop: no floor edge
+   for the product to be cut by. The ground is implied by its shadow. */
+.studio {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at 50% 30%, #fff, rgb(255 255 255 / 0%) 70%),
+    radial-gradient(90% 40% at 50% 100%, rgb(0 0 0 / 3%), transparent 70%),
+    linear-gradient(180deg, #f9f9fb 0%, #f3f3f6 60%, #ececf0 100%);
+}
+
+.studio .stage__inner:not(.stage__inner--crop) {
+  top: 46%;
+}
+
+/* No mirror image under the product: -webkit-box-reflect halved the frame
+   rate while the mockups animate. Each device casts its own soft shadow. */
+
+/* In the gallery and on a case page the studio is already there; only
+   the product rises into it. */
+.case-media.studio {
+  translate: none;
+}
+
+.case-section .studio .stage,
+.case-hero .studio .stage {
+  translate: 0 36px;
+  transition:
+    translate 1.2s var(--ease) 0.25s,
+    opacity 0.45s var(--ease);
+}
+
+.case-section.is-seen .studio .stage,
+.case-hero.is-seen .studio .stage {
+  translate: 0 0;
+}
+
+/* The gallery gives the product the larger share of the panel. */
+.case-section[data-layout='split'] .case-cover {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+}
+
+.case-section .case-media {
+  border-right: 1px solid var(--line);
+}
+
+/* Panels two or more deep in the stack are fully covered: skip painting them. */
+.case-section.is-buried {
+  visibility: hidden;
+}
+
+/* On a case page the studio is a framed plate beside the title. */
+.case-hero .case-media.studio {
+  border: 1px solid var(--line);
 }
 
 /* ---- The last panel: everything else, as a dense list ---- */
@@ -3689,10 +3751,19 @@ a.proof:hover {
   position: absolute;
   left: var(--gap);
   bottom: var(--gap);
+  max-width: calc(100% - var(--gap) * 2 - clamp(96px, 20vw, 300px));
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.intro__name small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 @keyframes intro-draw {
@@ -3840,6 +3911,16 @@ html[data-intro='on'] .ring-canvas {
   [data-layout='split'] .case-cover__content {
     align-self: start;
     padding: 28px 16px 0;
+  }
+
+  .case-section[data-layout='split'] .case-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-section .case-media {
+    margin-top: 22px;
+    border-right: 0;
+    border-top: 1px solid var(--line);
   }
 
   [data-layout='split'] .phone {

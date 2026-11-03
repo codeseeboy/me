@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Link } from '../router'
 import useSeen from '../hooks/useSeen'
 import Showcase from './show/Showcase'
@@ -96,13 +96,25 @@ export function CoverContent({
   )
 }
 
-function CasePanel({ c }: { c: CaseStudy }) {
+/**
+ * Where a panel sits in the stack. Only the panel in front and the one
+ * sliding up behind it animate; the one just underneath stays painted for
+ * when you scroll back; the rest are buried and skipped entirely.
+ */
+type Place = 'front' | 'next' | 'behind' | 'buried' | 'ahead'
+
+const placeOf = (i: number, front: number): Place =>
+  i === front ? 'front' : i === front + 1 ? 'next' : i === front - 1 ? 'behind' : i < front ? 'buried' : 'ahead'
+
+// Memoised: when the front panel changes, only the panels whose place changed redraw.
+const CasePanel = memo(function CasePanel({ c, place }: { c: CaseStudy; place: Place }) {
   const [ref, seen] = useSeen<HTMLElement>(0.3)
+  const live = seen && (place === 'front' || place === 'next')
 
   return (
     <section
       ref={ref}
-      className={`case-section${seen ? ' is-seen' : ''}`}
+      className={`case-section is-${place}${seen ? ' is-seen' : ''}`}
       data-layout="split"
       aria-labelledby={`case-${c.slug}`}
       style={{ '--accent': c.accent } as CSSProperties}
@@ -110,21 +122,58 @@ function CasePanel({ c }: { c: CaseStudy }) {
       <Frame label={`Case ${c.num}`}>
         <div className="case-cover">
           <CoverContent c={c} id={`case-${c.slug}`} line={false} />
-          <div className="case-media" aria-hidden="true">
-            <Showcase kind={c.media} live={seen} />
+          <div className="case-media studio" aria-hidden="true">
+            <Showcase kind={c.media} live={live} />
           </div>
         </div>
       </Frame>
     </section>
   )
+})
+
+/** The panel on top of the stack: the last one whose top has reached the middle of the screen. */
+function useFront(root: RefObject<HTMLDivElement | null>) {
+  const [front, setFront] = useState(-1)
+
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const panels = [...el.querySelectorAll<HTMLElement>('.case-section')]
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const mid = window.innerHeight * 0.5
+      let f = -1
+      for (let i = 0; i < panels.length; i++) {
+        if (panels[i].getBoundingClientRect().top > mid) break
+        f = i
+      }
+      setFront(f)
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [root])
+
+  return front
 }
 
 export default function CaseStack() {
+  const ref = useRef<HTMLDivElement>(null)
+  const front = useFront(ref)
   return (
-    <div className="case-stack" id="work">
+    <div className="case-stack" id="work" ref={ref}>
       <h2 className="sr-only">Selected work</h2>
-      {CASES.map((c) => (
-        <CasePanel key={c.slug} c={c} />
+      {CASES.map((c, i) => (
+        <CasePanel key={c.slug} c={c} place={placeOf(i, front)} />
       ))}
     </div>
   )

@@ -25,7 +25,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
       <section ref={coverRef} className={`case-hero${coverSeen ? ' is-seen' : ''}`} data-layout="split">
         <div className="case-cover">
           <CoverContent c={c} as="h1" button={false} />
-          <div className="case-media" aria-hidden="true">
+          <div className="case-media studio" aria-hidden="true">
             <Showcase kind={c.media} live={coverSeen} />
           </div>
         </div>

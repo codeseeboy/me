@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import type { MediaKind } from '../../data/work'
 import { Stage, at, cx, useSteps } from './Stage'
 import { GUARDIAN_STEPS, Guardian, LIVE_STEPS, LiveShow, MEDIATOR_STEPS, MediatorShow } from './Products'
@@ -346,10 +347,8 @@ export function ShowAt({ kind, step }: { kind: ShowKind; step: number }) {
   }
 }
 
-function Stepped({ kind, live }: { kind: ShowKind; live: boolean }) {
-  const step = useSteps(DURATIONS[kind], live)
-  return <ShowAt kind={kind} step={step} />
-}
+/** Stories that loop like a live readout rather than ending. */
+const SEAMLESS: Partial<Record<ShowKind, true>> = { desk: true }
 
 /** On a phone, the part of each screen that tells the story. */
 export const CROP: Partial<Record<ShowKind, [number, number, number, number]>> = {
@@ -369,9 +368,13 @@ export const CROP: Partial<Record<ShowKind, [number, number, number, number]>> =
 
 export default function Showcase({ kind, live }: { kind: ShowKind; live: boolean }) {
   const [w, h] = SIZE[kind]
+  const [onScreen, setOnScreen] = useState(false)
+  const { step, resting } = useSteps(DURATIONS[kind], live && onScreen, !!SEAMLESS[kind])
+  // The mockup itself only redraws when its step changes, not when it pauses or fades.
+  const screen = useMemo(() => <ShowAt kind={kind} step={step} />, [kind, step])
   return (
-    <Stage w={w} h={h} crop={CROP[kind]}>
-      <Stepped kind={kind} live={live} />
+    <Stage w={w} h={h} pad={0.06} padY={0.13} crop={CROP[kind]} resting={resting} onVisible={setOnScreen}>
+      {screen}
     </Stage>
   )
 }

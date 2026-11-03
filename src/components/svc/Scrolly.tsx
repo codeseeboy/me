@@ -82,7 +82,7 @@ export default function Scrolly({
   return (
     <div className="scrolly">
       <div className="scrolly__stage">
-        <div className="scrolly__box" aria-hidden="true">
+        <div className="scrolly__box studio" aria-hidden="true">
           <Stage w={w} h={h} crop={crop} pad={0.05}>
             {render(steps[active].at)}
             {steps[active].focus && <Highlights key={active} boxes={steps[active].focus!} crop={crop} />}

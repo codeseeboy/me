@@ -32,7 +32,7 @@ export default function Resume() {
         <header className="cv__head">
           <h2 className="cv__name">{PROFILE.name}</h2>
           <p className="cv__role">
-            {PROFILE.role} · {PROFILE.headline.join(' · ')}
+            {PROFILE.roles.join(' · ')}
           </p>
           <p className="cv__contact">
             <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
