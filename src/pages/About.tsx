@@ -138,7 +138,7 @@ export default function About() {
             key={p.title}
             kicker={p.title}
             aside={
-              <Link className="evidence" to={`/work/${p.evidenceSlug}`} data-cursor="Open">
+              <Link className="evidence" to={`/work/${p.evidenceSlug}`}>
                 <span className="evidence__k">Where it shows</span>
                 <span className="evidence__v">{p.evidence}</span>
                 <ArrowRight />

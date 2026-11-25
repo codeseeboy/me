@@ -125,7 +125,7 @@ const CasePanel = memo(function CasePanel({ c, place }: { c: CaseStudy; place: P
         <div className="case-cover">
           <CoverContent c={c} id={`case-${c.slug}`} line={false} />
           {/* A mouse shortcut: the title's button is the real link. */}
-          <div className="case-media studio" aria-hidden="true" data-cursor="Open" onClick={() => navigate(caseHref(c))}>
+          <div className="case-media studio" aria-hidden="true" onClick={() => navigate(caseHref(c))}>
             <Showcase kind={c.media} live={live} />
           </div>
         </div>

@@ -6,7 +6,6 @@ import { caseBySlug } from '../data/work'
 import useSeen from '../hooks/useSeen'
 import { ArrowLeft, GitHubIcon, LOGO_PATH, LinkedInIcon, Logo, PinIcon } from './Icons'
 import Intro from './Intro'
-import Cursor from '../motion/Cursor'
 import Marquee from '../motion/Marquee'
 import { initPointerEffects } from '../motion/pointer'
 
@@ -147,7 +146,7 @@ function Footer({ footRef }: { footRef: React.RefObject<HTMLElement | null> }) {
           Open to full-time roles from mid-2027
         </p>
 
-        <a className="site-footer__mail" href={`mailto:${PROFILE.email}`} data-cursor="Write">
+        <a className="site-footer__mail" href={`mailto:${PROFILE.email}`}>
           {PROFILE.email}
         </a>
 
@@ -293,7 +292,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className={`scroll-progress${onCase ? ' scroll-progress--top' : ''}`} aria-hidden="true" />
 
       <Shutter />
-      <Cursor />
     </>
   )
 }

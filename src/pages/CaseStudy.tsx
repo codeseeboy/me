@@ -68,7 +68,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
       {/* ---- Next case ---- */}
       <section ref={nextRef} className={`next${nextSeen ? ' is-seen' : ''}`} style={{ '--accent': next.accent } as CSSProperties}>
-        <Link className="next__link" to={caseHref(next)} data-cursor="Next">
+        <Link className="next__link" to={caseHref(next)}>
           <span className="next__label">Next case · {next.num}</span>
           <span className="case-brand">{next.brand}</span>
           <CaseTitle c={next} />

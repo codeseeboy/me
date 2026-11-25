@@ -531,10 +531,11 @@ export default function HeroRing({
         spin = 0
         el.setPointerCapture(e.pointerId)
         el.classList.add('is-grabbing')
+        el.style.cursor = ''
       }
       const onDrag = (e: PointerEvent) => {
         if (!dragging) {
-          if (e.pointerType === 'mouse') el.dataset.cursor = cardAt(e.clientX, e.clientY) >= 0 ? 'Open' : 'Drag'
+          if (e.pointerType === 'mouse') el.style.cursor = cardAt(e.clientX, e.clientY) >= 0 ? 'pointer' : ''
           return
         }
         const now = performance.now()
@@ -547,7 +548,6 @@ export default function HeroRing({
         const d = (dx / el.clientHeight) * 1.5
         ring.rotation.y -= d
         spin = spin * 0.5 + (-d / dt) * 0.5
-        if (travelled > 6) el.dataset.cursor = 'Drag'
       }
       const onRelease = (e: PointerEvent) => {
         if (!dragging) return
@@ -560,7 +560,6 @@ export default function HeroRing({
           if (i >= 0) open.current?.(i % RING.length)
         }
       }
-      el.dataset.cursor = 'Drag'
       el.addEventListener('pointerdown', onDown)
       el.addEventListener('pointermove', onDrag)
       el.addEventListener('pointerup', onRelease)
@@ -668,7 +667,7 @@ export default function HeroRing({
         el.removeEventListener('pointermove', onDrag)
         el.removeEventListener('pointerup', onRelease)
         el.removeEventListener('pointercancel', onRelease)
-        delete el.dataset.cursor
+        el.style.cursor = ''
         if (figure) figure.style.translate = ''
         io?.disconnect()
         window.removeEventListener('resize', watch)

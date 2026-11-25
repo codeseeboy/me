@@ -1,6 +1,6 @@
 /* ==================================================================
    Motion layer, the parts of the site that respond to the visitor:
-   the cursor, the cut between pages, the scroll hairline, the band of
+   the cut between pages, the scroll hairline, the band of
    type that follows the scroll, and the scroll-linked moves.
 
    Rules of the house: only transform / translate / scale / opacity
@@ -8,90 +8,6 @@
    run off the main thread; everything is switched off for
    prefers-reduced-motion at the end of this file.
    ================================================================== */
-
-/* ---------- Cursor ---------- */
-
-.cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 300;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  will-change: transform;
-}
-
-.cursor.is-on {
-  opacity: 1;
-}
-
-.cursor__ring {
-  position: absolute;
-  left: -17px;
-  top: -17px;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--black);
-  border-radius: 50%;
-  /* A light hairline either side keeps the ring visible on black. */
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 60%),
-    inset 0 0 0 1px rgb(255 255 255 / 60%);
-  transition:
-    scale 0.4s var(--ease),
-    opacity 0.25s,
-    background-color 0.25s;
-}
-
-.cursor.is-link .cursor__ring {
-  scale: 1.7;
-  background: rgb(0 0 0 / 7%);
-}
-
-.cursor.is-down .cursor__ring {
-  scale: 0.78;
-}
-
-.cursor.is-label .cursor__ring {
-  scale: 0;
-  opacity: 0;
-}
-
-.cursor__label {
-  position: absolute;
-  left: -43px;
-  top: -43px;
-  display: grid;
-  place-items: center;
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  background: var(--black);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
-  color: var(--white);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  scale: 0;
-  transition: scale 0.45s var(--ease);
-}
-
-.cursor.is-label .cursor__label {
-  scale: 1;
-}
-
-.cursor.is-label.is-down .cursor__label {
-  scale: 0.86;
-}
-
-/* Where the disc speaks, the arrow steps aside. */
-.has-cursor [data-cursor],
-.has-cursor [data-cursor] * {
-  cursor: none;
-}
 
 /* ---------- The cut between pages ---------- */
 
@@ -672,7 +588,6 @@
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor,
   .shutter,
   .scroll-progress {
     display: none;

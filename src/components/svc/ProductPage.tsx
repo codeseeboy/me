@@ -44,7 +44,7 @@ function FilmButton({ film }: { film: Film }) {
 
   return (
     <>
-      <button type="button" className="pill pill--ghost pp-film-btn" data-cursor="Play" onClick={() => setOpen(true)}>
+      <button type="button" className="pill pill--ghost pp-film-btn" onClick={() => setOpen(true)}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M5 3.5v9l7.5-4.5z" fill="currentColor" />
         </svg>
@@ -301,7 +301,7 @@ export function NextProduct({ to, label, brand, title, accent }: { to: string; l
   const [ref, seen] = useSeen<HTMLElement>(0.2)
   return (
     <section ref={ref} className={`next${seen ? ' is-seen' : ''}`} style={{ '--accent': accent } as CSSProperties}>
-      <Link className="next__link" to={to} data-cursor="Next">
+      <Link className="next__link" to={to}>
         <span className="next__label">{label}</span>
         <span className="case-brand">{brand}</span>
         <h2 className="case-title case-title--editorial">

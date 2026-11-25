@@ -33,7 +33,7 @@ export default function Services() {
       />
 
       <section className="svc-doors">
-        <Link data-cursor="Open" className="svc-door svc-door--pg" to="/services/privacy-guardian">
+        <Link className="svc-door svc-door--pg" to="/services/privacy-guardian">
           <span className="svc-door__top">
             <PgMark className="svc-door__mark" />
             Windows + Android
@@ -49,7 +49,7 @@ export default function Services() {
           <DoorShow kind="guardian" />
         </Link>
 
-        <Link data-cursor="Open" className="svc-door svc-door--med" to="/services/mediator">
+        <Link className="svc-door svc-door--med" to="/services/mediator">
           <span className="svc-door__top">
             <MedMark className="svc-door__mark svc-door__mark--med" />
             Local agent runtime · MCP
@@ -65,7 +65,7 @@ export default function Services() {
           <DoorShow kind="mediator" />
         </Link>
 
-        <Link data-cursor="Open" className="svc-door svc-door--live" to="/services/privacy-guardian/live">
+        <Link className="svc-door svc-door--live" to="/services/privacy-guardian/live">
           <div className="svc-door__copy">
             <span className="svc-door__top">
               <PgMark className="svc-door__mark" />
