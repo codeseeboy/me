@@ -1,5 +1,5 @@
 /* ==================================================================
-   Mediator — product page.
+   Mediator, product page.
    Dark, like the tools developers live in. Colours are the control
    center's own (ui/src/dashboard/theme.css): emerald for alive, blue
    for in progress, amber for waiting on a person, red for stop.
@@ -954,7 +954,7 @@
 }
 
 /* ==================================================================
-   Product mockups (mdx-) — real size; <Fit> shrinks them.
+   Product mockups (mdx-), real size; <Fit> shrinks them.
    ================================================================== */
 
 .mdx-dots {

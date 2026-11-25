@@ -46,7 +46,7 @@ function useDrawProgress<T extends HTMLElement>() {
 }
 
 /** Counts a score up from zero once, keeping its decimals and suffix. */
-function CountUp({ value, run }: { value: string; run: boolean }) {
+export function CountUp({ value, run }: { value: string; run: boolean }) {
   const target = Number.parseFloat(value)
   const decimals = (value.split('.')[1] ?? '').replace(/\D/g, '').length
   const suffix = value.replace(/[\d.]/g, '')

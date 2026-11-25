@@ -29,18 +29,18 @@ export default function Services() {
       <PageCover
         kicker="Services"
         title="Built By Me"
-        lede="Two products I designed and built end to end. Neither is public — each page shows exactly what it does, and access is by request."
+        lede="Two products I designed and built end to end. Neither is public. Each page shows exactly what it does, and access is by request."
       />
 
       <section className="svc-doors">
-        <Link className="svc-door svc-door--pg" to="/services/privacy-guardian">
+        <Link data-cursor="Open" className="svc-door svc-door--pg" to="/services/privacy-guardian">
           <span className="svc-door__top">
             <PgMark className="svc-door__mark" />
             Windows + Android
           </span>
           <h2 className="svc-door__name">Privacy Guardian</h2>
           <p className="svc-door__line">
-            Lend your laptop without lending your private stuff. Lock sites, apps, folders and Chrome profiles — and
+            Lend your laptop without lending your private stuff. Lock sites, apps, folders and Chrome profiles, and
             unlock them from your phone with a fingerprint.
           </p>
           <span className="svc-door__go">
@@ -49,7 +49,7 @@ export default function Services() {
           <DoorShow kind="guardian" />
         </Link>
 
-        <Link className="svc-door svc-door--med" to="/services/mediator">
+        <Link data-cursor="Open" className="svc-door svc-door--med" to="/services/mediator">
           <span className="svc-door__top">
             <MedMark className="svc-door__mark svc-door__mark--med" />
             Local agent runtime · MCP
@@ -57,7 +57,7 @@ export default function Services() {
           <h2 className="svc-door__name">Mediator</h2>
           <p className="svc-door__line">
             Turn the AI chat you already use into a coding agent that reads your code, runs your tests and fixes what
-            fails — no API key.
+            fails, no API key.
           </p>
           <span className="svc-door__go">
             Explore Mediator <i aria-hidden="true">→</i>
@@ -65,7 +65,7 @@ export default function Services() {
           <DoorShow kind="mediator" />
         </Link>
 
-        <Link className="svc-door svc-door--live" to="/services/privacy-guardian/live">
+        <Link data-cursor="Open" className="svc-door svc-door--live" to="/services/privacy-guardian/live">
           <div className="svc-door__copy">
             <span className="svc-door__top">
               <PgMark className="svc-door__mark" />
@@ -73,7 +73,7 @@ export default function Services() {
             </span>
             <h2 className="svc-door__name">Live Desktop &amp; Control</h2>
             <p className="svc-door__line">
-              Your laptop’s real screen on your phone — then tap, type and close what you left open, from anywhere.
+              Your laptop’s real screen on your phone, then tap, type and close what you left open, from anywhere.
             </p>
             <span className="svc-door__go">
               Explore Live Desktop <i aria-hidden="true">→</i>

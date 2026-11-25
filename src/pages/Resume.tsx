@@ -88,7 +88,7 @@ export default function Resume() {
             <div className="cv__item" key={c.slug}>
               <div className="cv__line">
                 <strong>
-                  {c.brand} — {c.title.join(' ')}
+                  {c.brand}: {c.title.join(' ')}
                 </strong>
                 <span>{c.meta[0]?.v ?? 'Own product'}</span>
               </div>
@@ -103,12 +103,12 @@ export default function Resume() {
           <ul>
             {AWARDS.map((a) => (
               <li key={a.title}>
-                {a.rank} — {a.title}, {a.org} ({a.when})
+                {a.rank}, {a.title}, {a.org} ({a.when})
               </li>
             ))}
             {LEADERSHIP.map((l) => (
               <li key={l.org}>
-                {l.role}, {l.org} ({l.when}){l.note ? ` — ${l.note}` : ''}
+                {l.role}, {l.org} ({l.when}){l.note ? `: ${l.note}` : ''}
               </li>
             ))}
           </ul>

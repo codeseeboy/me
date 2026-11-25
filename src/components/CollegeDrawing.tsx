@@ -33,7 +33,7 @@ function Tree({ x, y, r, at }: { x: number; y: number; r: number; at: number }) 
   )
 }
 
-/** A coconut palm — Mumbai. */
+/** A coconut palm, Mumbai. */
 function Palm({ x, y, h, at }: { x: number; y: number; h: number; at: number }) {
   const tx = x + h * 0.18
   const ty = y - h
@@ -169,7 +169,7 @@ function Gpm() {
       <Ink d="M384 392V330A16 16 0 0 1 416 330V392" at={0.5} />
       <Ink d="M320 400H480M312 408H488M304 416H496" at={0.52} />
 
-      {/* Ground and greenery — a Mumbai palm on the right */}
+      {/* Ground and greenery, a Mumbai palm on the right */}
       <Ink d="M20 416H780" at={0.04} />
       <Tree x={70} y={416} r={30} at={0.5} />
       <Palm x={735} y={416} h={190} at={0.54} />

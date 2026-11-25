@@ -5,8 +5,8 @@ import { MedMark } from '../../src/components/svc/med/Ui'
  * Screens for the Mediator film, on a 1600×900 desktop: an AI chat in the
  * browser, a code editor, and either your own terminal (the manual loop) or
  * Mediator's control center (the loop without you). Strings that come from
- * the product — the tool-call fence, the result marker, phase labels, the
- * completion gate and the approval — are the product's own.
+ * the product, the tool-call fence, the result marker, phase labels, the
+ * completion gate and the approval, are the product's own.
  */
 
 export function Desktop({ children }: { children: ReactNode }) {
@@ -131,7 +131,7 @@ export function Editor({ lines, modified, focus, by }: { lines: Line[]; modified
           <i />
           <i />
         </span>
-        session.py — shop
+        session.py · shop
       </div>
       <div className="mf-ed__body">
         <div className="mf-ed__tree">
@@ -233,7 +233,7 @@ export function Approval({ decided }: { decided?: 'deny' | 'allow' }) {
         <span className={`mf-btn${decided === 'deny' ? ' is-pressed' : ''}`}>Don’t allow</span>
         <small>Remember for this session</small>
       </div>
-      {decided === 'deny' && <strong className="mf-approve__out">Denied — nothing ran.</strong>}
+      {decided === 'deny' && <strong className="mf-approve__out">Denied, nothing ran.</strong>}
     </div>
   )
 }

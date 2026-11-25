@@ -1,0 +1,694 @@
+/* ==================================================================
+   Motion layer, the parts of the site that respond to the visitor:
+   the cursor, the cut between pages, the scroll hairline, the band of
+   type that follows the scroll, and the scroll-linked moves.
+
+   Rules of the house: only transform / translate / scale / opacity
+   are animated; scroll-linked moves use CSS scroll timelines, so they
+   run off the main thread; everything is switched off for
+   prefers-reduced-motion at the end of this file.
+   ================================================================== */
+
+/* ---------- Cursor ---------- */
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+.cursor.is-on {
+  opacity: 1;
+}
+
+.cursor__ring {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--black);
+  border-radius: 50%;
+  /* A light hairline either side keeps the ring visible on black. */
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 60%),
+    inset 0 0 0 1px rgb(255 255 255 / 60%);
+  transition:
+    scale 0.4s var(--ease),
+    opacity 0.25s,
+    background-color 0.25s;
+}
+
+.cursor.is-link .cursor__ring {
+  scale: 1.7;
+  background: rgb(0 0 0 / 7%);
+}
+
+.cursor.is-down .cursor__ring {
+  scale: 0.78;
+}
+
+.cursor.is-label .cursor__ring {
+  scale: 0;
+  opacity: 0;
+}
+
+.cursor__label {
+  position: absolute;
+  left: -43px;
+  top: -43px;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--black);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  scale: 0;
+  transition: scale 0.45s var(--ease);
+}
+
+.cursor.is-label .cursor__label {
+  scale: 1;
+}
+
+.cursor.is-label.is-down .cursor__label {
+  scale: 0.86;
+}
+
+/* Where the disc speaks, the arrow steps aside. */
+.has-cursor [data-cursor],
+.has-cursor [data-cursor] * {
+  cursor: none;
+}
+
+/* ---------- The cut between pages ---------- */
+
+.shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  pointer-events: none;
+}
+
+.shutter.is-in {
+  pointer-events: auto;
+}
+
+.shutter__col {
+  /* A hair wider than its track, so no light shows between columns. */
+  margin-inline: -1px;
+  background: var(--black);
+  transform: translateY(101%);
+}
+
+.shutter.is-in .shutter__col {
+  animation: shutter-in 0.36s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--i) * 34ms);
+}
+
+.shutter.is-out .shutter__col {
+  animation: shutter-out 0.62s var(--ease) both;
+  animation-delay: calc(60ms + var(--i) * 46ms);
+}
+
+@keyframes shutter-in {
+  from {
+    transform: translateY(101%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes shutter-out {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+.shutter__label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  overflow: hidden;
+  padding: 0.08em 0.1em;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 11vw, 10rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shutter__label > span {
+  display: block;
+  transform: translateY(115%);
+}
+
+.shutter.is-in .shutter__label > span {
+  animation: label-in 0.34s var(--ease) 0.16s both;
+}
+
+.shutter.is-out .shutter__label > span {
+  animation: label-out 0.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes label-in {
+  from {
+    transform: translateY(115%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes label-out {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-115%);
+  }
+}
+
+/* ---------- Scroll hairline ---------- */
+
+.scroll-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-h);
+  z-index: 48;
+  height: 2px;
+  background: var(--black);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.scroll-progress--top {
+  top: 0;
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- The band of type ---------- */
+
+.mq {
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.mq__track,
+.mq__run {
+  display: inline-flex;
+}
+
+.mq__track {
+  will-change: transform;
+}
+
+.mq__word {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 9.6vw, 9rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.mq__word i {
+  margin-inline: 0.7em;
+  color: var(--red);
+  font-size: 0.36em;
+  font-style: normal;
+}
+
+.mq--outline .mq__word:nth-child(odd) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--white);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(18px, 4vh, 44px)) 0 clamp(28px, 5vh, 48px);
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+.site-footer__band {
+  padding: clamp(10px, 1.8vh, 20px) 0 clamp(6px, 1.2vh, 14px);
+  border-block: 1px solid #262626;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vh, 22px);
+  padding: clamp(32px, 6vh, 72px) var(--pad) 0;
+  text-align: center;
+}
+
+.site-footer__inner > * {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.8s var(--ease),
+    translate 0.9s var(--ease);
+}
+
+.site-footer__inner > :nth-child(2) {
+  transition-delay: 0.07s;
+}
+
+.site-footer__inner > :nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+.site-footer__inner > :nth-child(4) {
+  transition-delay: 0.21s;
+}
+
+.site-footer__inner > :nth-child(5) {
+  transition-delay: 0.28s;
+}
+
+.site-footer__inner > :nth-child(6) {
+  transition-delay: 0.35s;
+}
+
+.site-footer__inner.is-seen > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.site-footer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b9b9b9;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer__mail {
+  padding-bottom: 0.1em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 4.4vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  transition:
+    opacity 0.8s var(--ease) 0.07s,
+    translate 0.9s var(--ease) 0.07s,
+    background-size 0.7s var(--ease) 0.5s;
+}
+
+.site-footer__inner.is-seen .site-footer__mail {
+  background-size: 100% 2px;
+}
+
+.site-footer__inner.is-seen .site-footer__mail:hover {
+  background-position: 100% 100%;
+  background-size: 0% 2px;
+  transition-delay: 0s;
+}
+
+.site-footer__mark {
+  width: clamp(84px, 8.5vw, 132px);
+  height: auto;
+  margin-top: clamp(6px, 1.4vh, 16px);
+  overflow: visible;
+}
+
+.site-footer__mark path {
+  fill: transparent;
+  stroke: var(--white);
+  stroke-width: 0.45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.site-footer__inner.is-seen .site-footer__mark path {
+  animation:
+    mark-draw 1.5s var(--ease) 0.25s forwards,
+    mark-fill 0.5s ease 1.35s forwards;
+}
+
+@keyframes mark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark-fill {
+  to {
+    fill: var(--white);
+  }
+}
+
+.site-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-footer__year {
+  color: #b9b9b9;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: clamp(8px, 2vh, 22px);
+  color: #a8a8a8;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer__nav a {
+  transition: color 0.2s;
+}
+
+.site-footer__nav a:hover {
+  color: var(--white);
+}
+
+/* ---------- A product's story, told under it ---------- */
+
+.studio {
+  container-type: inline-size;
+}
+
+.story {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(12px, 2.6cqw, 26px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.story__segs {
+  display: flex;
+  gap: 4px;
+}
+
+.story__segs i {
+  position: relative;
+  width: 22px;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 13%);
+}
+
+.story__segs i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent, var(--black));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.story__segs i.is-done::after,
+.story.is-paused .story__segs i.is-now::after {
+  transform: scaleX(1);
+}
+
+.story:not(.is-paused) .story__segs i.is-now::after {
+  animation: seg-fill var(--dur, 1s) linear both;
+}
+
+@keyframes seg-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story__cap {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  animation: cap-in 0.45s var(--ease) both;
+}
+
+@keyframes cap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A small studio has no room for a caption under the product. */
+@container (max-width: 520px) {
+  .story {
+    display: none;
+  }
+}
+
+/* ---------- Gallery index ---------- */
+
+.stack-rail {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.stack-rail.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stack-rail button {
+  position: relative;
+  display: grid;
+  place-items: center end;
+  width: var(--gap);
+  height: 22px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The tick is drawn at full length and scaled: animating its width
+   would cost a layout on every frame of the change. */
+.stack-rail button::before {
+  content: '';
+  width: 13px;
+  height: 2px;
+  background: #b9b9b9;
+  transform: scaleX(0.54);
+  transform-origin: 100% 50%;
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.3s;
+}
+
+.stack-rail button:hover::before {
+  background: var(--black);
+  transform: scaleX(0.9);
+}
+
+.stack-rail button.is-on::before {
+  background: var(--black);
+  transform: scaleX(1);
+}
+
+.stack-rail button span {
+  position: absolute;
+  right: calc(100% + 2px);
+  top: 50%;
+  translate: 8px -50%;
+  padding: 6px 10px 5px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    translate 0.35s var(--ease);
+}
+
+.stack-rail button:hover span,
+.stack-rail button:focus-visible span {
+  translate: 0 -50%;
+  opacity: 1;
+}
+
+@media (max-width: 900px), (hover: none) {
+  .stack-rail {
+    display: none;
+  }
+}
+
+/* The product in a gallery panel opens its page. */
+.case-section .case-media {
+  cursor: pointer;
+}
+
+/* ---------- Scroll-linked moves ---------- */
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* A page's title lags behind as it leaves, so the page seems to pass over it. */
+    .page-cover > .case-cover__content,
+    .about-intro > .about-intro__text {
+      animation: cover-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* The intro paragraph on a black band lights up as it is read. */
+    .band__intro > p {
+      display: inline;
+      background:
+        linear-gradient(#f2f2f2, #f2f2f2) 0 0 / 0% 100% no-repeat,
+        linear-gradient(#5d5d5d, #5d5d5d) 0 0 / 100% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: text-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 52%;
+    }
+
+    .band__intro > p strong {
+      -webkit-text-fill-color: var(--accent-on-black, var(--white));
+    }
+
+    /* Award ranks slide in from the side as their row arrives. */
+    .poster__rank {
+      animation: rank-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+@keyframes cover-exit {
+  to {
+    translate: 0 70px;
+    scale: 0.965;
+    opacity: 0;
+  }
+}
+
+@keyframes text-fill {
+  to {
+    background-size:
+      100% 100%,
+      100% 100%;
+  }
+}
+
+@keyframes rank-slide {
+  from {
+    translate: -7vw 0;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .shutter,
+  .scroll-progress {
+    display: none;
+  }
+
+  .site-footer__inner > * {
+    opacity: 1;
+    translate: none;
+  }
+
+  .site-footer__mark path {
+    fill: var(--white);
+    stroke-dashoffset: 0;
+  }
+
+  .site-footer__mail {
+    background-size: 100% 2px;
+  }
+}

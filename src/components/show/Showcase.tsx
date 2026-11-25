@@ -28,7 +28,7 @@ export { GUARDIAN_STEPS, Guardian, LIVE_STEPS, LiveShow, MEDIATOR_STEPS, Mediato
  */
 
 /* ================================================================== *
- * NON8 — a question about a document, answered offline with citations.
+ * NON8, a question about a document, answered offline with citations.
  * ================================================================== */
 
 export const NON8_STEPS = [900, 650, 750, 800, 650, 600, 600, 3600]
@@ -80,7 +80,7 @@ export function Non8({ step }: { step: number }) {
         </aside>
 
         <main className="n8__main">
-          <header className="n8__head">Pump maintenance — SOP check</header>
+          <header className="n8__head">Pump maintenance: SOP check</header>
           <div className="n8__log">
             <div className={cx('n8__ask', 'sh', on(0) && 'is-on')}>
               <span className="n8__file">
@@ -134,7 +134,7 @@ export function Non8({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * DesktopCompanion — numbers on the wallpaper; only what changed is redrawn.
+ * DesktopCompanion, numbers on the wallpaper; only what changed is redrawn.
  * ================================================================== */
 
 const DESK_VALUES: string[][] = [
@@ -217,7 +217,7 @@ export function Desk({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * UrbanFix AI — a photo in, a category, a department and a fix out.
+ * UrbanFix AI, a photo in, a category, a department and a fix out.
  * ================================================================== */
 
 export const CIVIC_STEPS = [900, 1300, 900, 900, 900, 3000]
@@ -317,7 +317,7 @@ const DURATIONS: Record<ShowKind, number[]> = {
   sql: SQL_STEPS,
 }
 
-/** One mockup frozen at a given step — for the scroll-driven stories on the product pages. */
+/** One mockup frozen at a given step, for the scroll-driven stories on the product pages. */
 export function ShowAt({ kind, step }: { kind: ShowKind; step: number }) {
   switch (kind) {
     case 'non8':
@@ -366,15 +366,85 @@ export const CROP: Partial<Record<ShowKind, [number, number, number, number]>> =
   sql: [0, 0, 880, 560],
 }
 
+/**
+ * What is happening at each step, in a few words, shown under the product
+ * so the demo reads as a story rather than a screen that changes.
+ */
+const CAPTIONS: Record<ShowKind, string[]> = {
+  non8: [
+    'A question about a 38-page PDF',
+    'Understanding the question',
+    'Searching the documents',
+    'Keeping the 3 best passages',
+    'Answering, cited by page',
+    'Answering, cited by page',
+    'Answering, cited by page',
+    'Done in 2.6 s, on this machine',
+  ],
+  guardian: ['Private sites are open on the laptop', 'One tap on the phone', 'Sent through the encrypted relay', 'Locked: 2 resources'],
+  mediator: [
+    'Asked in the chat you already use',
+    'The AI asks Mediator to run the tests',
+    '1 failed, 41 passed, sent back',
+    'The AI edits the file',
+    'Tests run again: 42 passed',
+  ],
+  desk: Array(6).fill('Only the number that changed is redrawn'),
+  civic: [
+    'A photo of the problem',
+    'Scanning the photo',
+    'Pothole detected',
+    'Routed to Public Works, severity high',
+    'Assigned',
+    'Resolved, with a proof photo',
+  ],
+  live: [
+    'The laptop screen, live on the phone',
+    'Zoom in and tap the field',
+    'Type from the phone',
+    'Tap Submit',
+    'See what else is open',
+    'Close it from the phone',
+  ],
+  clause: ['A question about one clause', 'Vector search ranks it second', 'Hybrid search finds it', 'Reranking scores highest', 'Answered, cited to the clause'],
+  trust: ['An AI-written answer is pasted in', 'Split into three claims', 'Each claim is looked up', 'One claim is not supported', 'Trust score: 67%'],
+  health: ['A prescription', 'Drugs found in the text', 'Interaction flagged', 'Live readings from the watch', 'Skin scan, ranked'],
+  formula: ['A chemist asks a question', 'Sources found', 'Answered, with its sources', 'Marked for validation before lab use'],
+  career: ['Résumé uploaded', 'Scored for applicant tracking', 'What the role still needs', 'A roadmap to get there', 'Matching jobs'],
+  sql: ['A question in plain English', 'Reads the schema', 'Writes the SQL', 'Answers in a sentence', 'Charts the result'],
+}
+
 export default function Showcase({ kind, live }: { kind: ShowKind; live: boolean }) {
   const [w, h] = SIZE[kind]
   const [onScreen, setOnScreen] = useState(false)
-  const { step, resting } = useSteps(DURATIONS[kind], live && onScreen, !!SEAMLESS[kind])
+  const durations = DURATIONS[kind]
+  const seamless = !!SEAMLESS[kind]
+  const playing = live && onScreen
+  const { step, resting } = useSteps(durations, playing, seamless)
   // The mockup itself only redraws when its step changes, not when it pauses or fades.
   const screen = useMemo(() => <ShowAt kind={kind} step={step} />, [kind, step])
+  const caption = CAPTIONS[kind][step]
   return (
-    <Stage w={w} h={h} pad={0.06} padY={0.13} crop={CROP[kind]} resting={resting} onVisible={setOnScreen}>
-      {screen}
-    </Stage>
+    <>
+      <Stage w={w} h={h} pad={0.06} padY={0.13} crop={CROP[kind]} resting={resting} onVisible={setOnScreen}>
+        {screen}
+      </Stage>
+      <div className={`story${playing && !resting ? '' : ' is-paused'}`}>
+        {!seamless && (
+          <span className="story__segs">
+            {durations.map((d, i) => (
+              <i
+                key={i}
+                className={i < step ? 'is-done' : i === step ? 'is-now' : undefined}
+                style={{ ['--dur' as string]: `${d}ms` }}
+              />
+            ))}
+          </span>
+        )}
+        <span className="story__cap" key={caption}>
+          {caption}
+        </span>
+      </div>
+    </>
   )
 }

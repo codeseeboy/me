@@ -6,7 +6,7 @@ import { HonestSheet, RelayPath } from '../../components/svc/Scenes'
 import type { ScrollyStep } from '../../components/svc/Scrolly'
 
 /*
- * Live Desktop & Control — the part of Privacy Guardian that puts the laptop's
+ * Live Desktop & Control, the part of Privacy Guardian that puts the laptop's
  * real screen on the phone. Read from mobile/lib/screens/live_desktop_screen.dart
  * and crates/pg-service/src/desktop.rs: the gesture map, the quick keys, the
  * "What is open" sheet, and why the picture comes from the owner's own session.
@@ -16,7 +16,7 @@ const FILM = {
   src: '/videos/live-desktop.mp4',
   poster: '/videos/live-desktop.jpg',
   duration: 36,
-  title: 'Live Desktop — from a bus, the owner sees the laptop in the library, fills in and submits a form, then closes Spotify.',
+  title: 'Live Desktop film: from a bus, the owner sees the laptop in the library, fills in and submits a form, then closes Spotify.',
   chapters: [
     { t: 0, label: 'Watch' },
     { t: 14, label: 'Control' },
@@ -28,7 +28,7 @@ const STORY: ScrollyStep[] = [
   {
     k: 'Watch',
     h: 'See the laptop you left behind.',
-    p: 'Open Live Desktop and the laptop’s real screen is on your phone — the same windows and tabs, as they are right now.',
+    p: 'Open Live Desktop and the laptop’s real screen is on your phone: the same windows and tabs, as they are right now.',
     at: 0,
     focus: [{ x: 625, y: 51, w: 236, h: 222, label: 'The laptop, live', end: true }],
   },
@@ -49,7 +49,7 @@ const STORY: ScrollyStep[] = [
   {
     k: 'Submit',
     h: 'Done before the deadline.',
-    p: 'Tap Submit and it happens on the laptop itself — not in some copy of it.',
+    p: 'Tap Submit and it happens on the laptop itself, not in some copy of it.',
     at: 3,
     focus: [{ x: 48, y: 254, w: 240, h: 53, label: 'Submitted on the laptop', below: true }],
   },
@@ -76,7 +76,7 @@ export default function LiveDesktop() {
         label="Product 01 · Live Desktop"
         brand="Live Desktop & Control"
         title={['Your Laptop,', 'In Your Pocket']}
-        what="Left it on in the library? See the laptop’s real screen on your phone, then tap, type and close things — as if you never left the desk."
+        what="Left it on in the library? See the laptop’s real screen on your phone, then tap, type and close things, as if you never left the desk."
         tags={['#Part-of-Privacy-Guardian', '#Android']}
         kind="live"
         product="Privacy Guardian"
@@ -92,7 +92,7 @@ export default function LiveDesktop() {
       >
         <p>
           <strong>Live Desktop</strong> rides the same paired, end-to-end encrypted connection as locking and unlocking.
-          The picture comes from a small helper in your own Windows session — the screen you actually left.
+          The picture comes from a small helper in your own Windows session, the screen you actually left.
         </p>
       </MetaBand>
 
@@ -117,7 +117,7 @@ export default function LiveDesktop() {
         steps={[
           { h: 'Open Privacy Guardian', p: 'On the phone you paired with your laptop.' },
           { h: 'Tap Live Desktop', p: 'The laptop’s screen appears. Pinch to zoom, tap to click.' },
-          { h: 'Do what you came to do', p: 'Type, submit, switch apps, close what you left open — then just leave.' },
+          { h: 'Do what you came to do', p: 'Type, submit, switch apps, close what you left open, then just leave.' },
         ]}
       />
 
@@ -136,7 +136,7 @@ export default function LiveDesktop() {
           {
             kicker: 'Same pairing, same lock',
             title: ['Only your phone', 'gets in.'],
-            text: 'Live Desktop rides the connection you paired for Privacy Guardian. Phone and laptop both dial out to an always-on relay, end-to-end encrypted — the relay only ever carries ciphertext.',
+            text: 'Live Desktop rides the connection you paired for Privacy Guardian. Phone and laptop both dial out to an always-on relay, end-to-end encrypted. The relay only ever carries ciphertext.',
             facts: [
               { k: 'Who can connect', v: 'your paired phone' },
               { k: 'What the relay sees', v: 'ciphertext' },

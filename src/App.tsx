@@ -20,16 +20,16 @@ const PrivacyGuardian = lazy(() => import('./pages/services/PrivacyGuardian'))
 const Mediator = lazy(() => import('./pages/services/Mediator'))
 const LiveDesktop = lazy(() => import('./pages/services/LiveDesktop'))
 
-/** Title and description per route — for tabs, search results and link previews. */
+/** Title and description per route, for tabs, search results and link previews. */
 function meta(path: string): { title: string; description: string } {
   if (path.startsWith('/work/')) {
     const c = caseBySlug(path.slice('/work/'.length))
-    if (c) return { title: `${c.brand} — ${c.title.join(' ')} · ${SITE}`, description: c.what }
+    if (c) return { title: `${c.brand}: ${c.title.join(' ')} · ${SITE}`, description: c.what }
     return { title: `Not found · ${SITE}`, description: '' }
   }
   switch (path) {
     case '/':
-      return { title: `${SITE} — AI Engineer & Full Stack AI Developer`, description: `${PROFILE.summary} ${PROFILE.scope}` }
+      return { title: `${SITE} · AI Engineer & Full Stack AI Developer`, description: `${PROFILE.summary} ${PROFILE.scope}` }
     case '/about':
       return {
         title: `About · ${SITE}`,
@@ -43,35 +43,35 @@ function meta(path: string): { title: string; description: string } {
     case '/skills':
       return {
         title: `Skills · ${SITE}`,
-        description: 'Generative AI, model engineering, LLM orchestration, backend and data — grouped the way the work is divided.',
+        description: 'Generative AI, model engineering, LLM orchestration, backend and data, grouped the way the work is divided.',
       }
     case '/resume':
       return { title: `Résumé · ${SITE}`, description: `Curriculum vitae for ${SITE}, AI Engineer and Full Stack AI Developer in Mumbai.` }
     case '/services':
       return {
         title: `Services · ${SITE}`,
-        description: 'Privacy Guardian and Mediator — two products designed and built end to end. Access by request.',
+        description: 'Privacy Guardian and Mediator: two products designed and built end to end. Access by request.',
       }
     case '/services/privacy-guardian':
       return {
-        title: `Privacy Guardian — your laptop stays yours · ${SITE}`,
+        title: `Privacy Guardian: your laptop stays yours · ${SITE}`,
         description:
-          'Lock websites, apps, folders and Chrome profiles on Windows, and unlock them from your phone with a fingerprint — from anywhere, through an end-to-end encrypted relay.',
+          'Lock websites, apps, folders and Chrome profiles on Windows, and unlock them from your phone with a fingerprint, from anywhere, through an end-to-end encrypted relay.',
       }
     case '/services/privacy-guardian/live':
       return {
-        title: `Live Desktop & Control — your laptop, in your pocket · ${SITE}`,
+        title: `Live Desktop & Control: your laptop, in your pocket · ${SITE}`,
         description:
-          'Part of Privacy Guardian: see your laptop’s real screen on your phone, then tap, type and close what you left open — from anywhere.',
+          'Part of Privacy Guardian: see your laptop’s real screen on your phone, then tap, type and close what you left open, from anywhere.',
       }
     case '/services/mediator':
       return {
-        title: `Mediator — AI thinks, Mediator orchestrates, your computer executes · ${SITE}`,
+        title: `Mediator: AI thinks, Mediator orchestrates, your computer executes · ${SITE}`,
         description:
-          'A local-first agent runtime that connects the AI you already use to your files, terminal, git and tests — under a command policy, approvals and a completion gate.',
+          'A local-first agent runtime that connects the AI you already use to your files, terminal, git and tests, under a command policy, approvals and a completion gate.',
       }
     case '/contact':
-      return { title: `Contact · ${SITE}`, description: `Get in touch with ${SITE} — ${PROFILE.email}` }
+      return { title: `Contact · ${SITE}`, description: `Get in touch with ${SITE}: ${PROFILE.email}` }
     default:
       return { title: `Not found · ${SITE}`, description: '' }
   }

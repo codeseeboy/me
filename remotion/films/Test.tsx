@@ -9,7 +9,7 @@ export function Test() {
       <Library blur={3} />
       <Desk />
       <Laptop style={{ left: 410, top: 150 }}>
-        <Browser tabs={[{ id: 'w', title: 'WhatsApp', color: '#25d366' }, { id: 'g', title: 'Inbox — Gmail', color: '#ea4335' }]} active="w" url="web.whatsapp.com">
+        <Browser tabs={[{ id: 'w', title: 'WhatsApp', color: '#25d366' }, { id: 'g', title: 'Inbox · Gmail', color: '#ea4335' }]} active="w" url="web.whatsapp.com">
           <ChatSite />
         </Browser>
       </Laptop>

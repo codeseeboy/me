@@ -2,9 +2,12 @@ import { Link } from '../router'
 import useSeen from '../hooks/useSeen'
 import { Row } from '../components/Story'
 import { ArrowRight, R_PATH, S_PATH } from '../components/Icons'
-import { AWARDS, LEADERSHIP, PRINCIPLES, PROFILE } from '../data/profile'
+import { AWARDS, LEADERSHIP, PRINCIPLES } from '../data/profile'
+import { CASES } from '../data/work'
+import { CountUp } from '../components/Education'
+import { Words } from '../components/SplitText'
 
-/** The photo, cut into the SR mark — the reference does the same with its photos. */
+/** The photo, cut into the SR mark, the reference does the same with its photos. */
 function Mark() {
   return (
     <svg className="about-mark" viewBox="0 0 48 40" role="img" aria-label="Photo of Shashikant inside the SR monogram">
@@ -89,18 +92,41 @@ export default function About() {
       <section ref={ref} className={`about-intro${seen ? ' is-seen' : ''}`} aria-labelledby="about-title">
         <Mark />
         <div className="about-intro__text">
-          <h1 className="sr-only" id="about-title">
-            About {PROFILE.name}
+          <span className="about-intro__k">About</span>
+          <h1 className="about-intro__h" id="about-title">
+            <Words text="I’m Shashikant," />
+            <em>
+              <Words text="an AI Engineer and Full Stack AI Developer" offset={2} />
+            </em>
+            <Words text="in Mumbai." offset={9} />
           </h1>
           <p>
-            I’m Shashikant, an AI engineer in Mumbai. I build AI that runs where the data lives — fully offline
-            assistants, agents that work inside your own tools, and native software that respects the machine it runs on.
+            I build AI that runs where the data lives: fully offline assistants, agents that work inside your own
+            tools, and native software that respects the machine it runs on.
           </p>
           <p>
             My own products are NON8, an offline AI appliance; Privacy Guardian, which locks a Windows laptop from a phone;
             Mediator, which turns an AI chat into a coding agent; and DesktopCompanion, a 5 MB desktop layer in Rust. I’m an
-            AI engineer intern alongside my final year of a B.Tech in AI &amp; ML, with a CGPA of 9.8.
+            AI engineer intern alongside my final year of a B.Tech in AI &amp; ML.
           </p>
+          <dl className="about-stats">
+            <div>
+              <dt>
+                <CountUp value={String(CASES.length)} run={seen} />
+              </dt>
+              <dd>Projects on this site</dd>
+            </div>
+            <div>
+              <dt>
+                <CountUp value="9.8" run={seen} />
+              </dt>
+              <dd>CGPA · B.Tech, AI &amp; ML</dd>
+            </div>
+            <div>
+              <dt>1st</dt>
+              <dd>National level · Bureau of Indian Standards</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -112,7 +138,7 @@ export default function About() {
             key={p.title}
             kicker={p.title}
             aside={
-              <Link className="evidence" to={`/work/${p.evidenceSlug}`}>
+              <Link className="evidence" to={`/work/${p.evidenceSlug}`} data-cursor="Open">
                 <span className="evidence__k">Where it shows</span>
                 <span className="evidence__v">{p.evidence}</span>
                 <ArrowRight />
@@ -129,7 +155,7 @@ export default function About() {
       <div className="rows">
         <Row kicker="What I’m looking for">
           <p>
-            AI engineering and full stack AI work, where the model has to survive contact with production — agents,
+            AI engineering and full stack AI work, where the model has to survive contact with production: agents,
             multimodal generation, retrieval and the backends underneath them. Available for full-time roles from mid-2027, and open to
             contract work before then.
           </p>

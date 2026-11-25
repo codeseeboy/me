@@ -6,7 +6,7 @@ const KEY = 'sr-intro-seen'
 /**
  * The opening: the SR mark draws itself while a counter runs to 100, then
  * the sheet lifts off the hero. Once per browser session, on the home page
- * only — a deep link to a case study goes straight to the case study.
+ * only, a deep link to a case study goes straight to the case study.
  * While it plays, the hero's own entrance waits (html[data-intro]).
  */
 export default function Intro() {
@@ -29,7 +29,7 @@ export default function Intro() {
     try {
       sessionStorage.setItem(KEY, '1')
     } catch {
-      /* private mode — the intro simply plays again next time */
+      /* private mode, the intro simply plays again next time */
     }
 
     let raf = 0

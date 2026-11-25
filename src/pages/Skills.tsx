@@ -56,7 +56,7 @@ export default function Skills() {
       <PageCover
         kicker={`${CAPABILITIES.length} groups · ${total} skills`}
         title="Skills"
-        lede="From the model itself to the layer around it and the services underneath — grouped the way the work is actually divided."
+        lede="From the model itself to the layer around it and the services underneath, grouped the way the work is actually divided."
         tags={CAPABILITIES.map((g) => `#${g.title.replace(/\s+&\s+|\s+/g, '-')}`)}
       />
 

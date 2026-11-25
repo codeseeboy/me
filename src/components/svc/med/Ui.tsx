@@ -32,7 +32,7 @@ export function ChatWindow({ url = 'chatgpt.com', children, footer }: { url?: st
           <i />
         </span>
         <span className="mdx-chat__url">{url}</span>
-        <span className="mdx-chat__ext" title="Mediator extension — armed on this tab">
+        <span className="mdx-chat__ext" title="Mediator extension: armed on this tab">
           <MedMark />
           <i />
         </span>
@@ -127,7 +127,7 @@ export function Typing() {
   )
 }
 
-/** The extension popup — where the loop is switched on, per tab. */
+/** The extension popup, where the loop is switched on, per tab. */
 export function Popup() {
   return (
     <div className="mdx-popup">

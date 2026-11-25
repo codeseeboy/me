@@ -13,8 +13,8 @@ import RequestAccess from './RequestAccess'
 import '../../styles/product.css'
 
 /*
- * A product page in the site's own language — the same white cover, black
- * band and story rows as a case study — so moving from the gallery into a
+ * A product page in the site's own language, the same white cover, black
+ * band and story rows as a case study, so moving from the gallery into a
  * product never feels like leaving the site. One idea per section: the
  * product once at the top, how it works once, a few facts, one way to ask.
  */
@@ -44,7 +44,7 @@ function FilmButton({ film }: { film: Film }) {
 
   return (
     <>
-      <button type="button" className="pill pill--ghost pp-film-btn" onClick={() => setOpen(true)}>
+      <button type="button" className="pill pill--ghost pp-film-btn" data-cursor="Play" onClick={() => setOpen(true)}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M5 3.5v9l7.5-4.5z" fill="currentColor" />
         </svg>
@@ -301,7 +301,7 @@ export function NextProduct({ to, label, brand, title, accent }: { to: string; l
   const [ref, seen] = useSeen<HTMLElement>(0.2)
   return (
     <section ref={ref} className={`next${seen ? ' is-seen' : ''}`} style={{ '--accent': accent } as CSSProperties}>
-      <Link className="next__link" to={to}>
+      <Link className="next__link" to={to} data-cursor="Next">
         <span className="next__label">{label}</span>
         <span className="case-brand">{brand}</span>
         <h2 className="case-title case-title--editorial">

@@ -89,7 +89,7 @@ export function Chats({ open, bubbles = 4 }: { open: boolean; bubbles?: number }
 export function Inbox() {
   const rows: [string, string, boolean][] = [
     ['HDFC Bank', 'Your account statement for September', true],
-    ['Placement Cell', 'Offer letter — please sign and return', true],
+    ['Placement Cell', 'Offer letter: please sign and return', true],
     ['Google Drive', 'Passport.pdf was shared with you', false],
     ['Prof. Mehta', 'Re: internal marks and attendance', false],
     ['GitHub', 'A new sign-in to your account', false],
@@ -291,12 +291,12 @@ export function HomeScreen({ locked, pressed }: { locked: boolean; pressed?: boo
       </span>
       <h6 className="ps-sec">Browser tabs</h6>
       {[
-        ['Priya — WhatsApp', 'web.whatsapp.com'],
-        ['Inbox (2) — Gmail', 'mail.google.com'],
+        ['Priya · WhatsApp', 'web.whatsapp.com'],
+        ['Inbox (2) · Gmail', 'mail.google.com'],
       ].map(([n, u]) => (
         <div className="ps-card ps-row" key={n}>
           <span>
-            <strong>{locked ? 'Locked — Privacy Guardian' : n}</strong>
+            <strong>{locked ? 'Locked by Privacy Guardian' : n}</strong>
             <small>{u}</small>
           </span>
           <span className="ps-mini">Close</span>
@@ -304,7 +304,7 @@ export function HomeScreen({ locked, pressed }: { locked: boolean; pressed?: boo
       ))}
       <h6 className="ps-sec">Active access</h6>
       {locked ? (
-        <p className="ps-empty">None — every grant was revoked.</p>
+        <p className="ps-empty">None, every grant was revoked.</p>
       ) : (
         ['WhatsApp', 'Gmail'].map((n) => (
           <div className="ps-card ps-row" key={n}>

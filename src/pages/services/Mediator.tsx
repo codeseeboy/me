@@ -6,7 +6,7 @@ import { McpConfig, NotDoneYet, PolicyLog } from '../../components/svc/Scenes'
 import type { ScrollyStep } from '../../components/svc/Scrolly'
 
 /*
- * Mediator — the product, the loop it removes, how it works once, and the
+ * Mediator, the product, the loop it removes, how it works once, and the
  * guarantees. Everything is in the code; nothing is invented.
  */
 
@@ -15,7 +15,7 @@ const FILM = {
   poster: '/videos/mediator.jpg',
   duration: 58,
   title:
-    'Mediator — the film: a developer copies code between ChatGPT and an editor until midnight; then the AI runs the tests and edits the files itself through Mediator, which refuses to call the task done until it is verified and asks before a force-push.',
+    'Mediator film: a developer copies code between ChatGPT and an editor until midnight; then the AI runs the tests and edits the files itself through Mediator, which refuses to call the task done until it is verified and asks before a force-push.',
   chapters: [
     { t: 0, label: 'The copy-paste loop' },
     { t: 21.2, label: 'Mediator' },
@@ -29,7 +29,7 @@ const HOW: ScrollyStep[] = [
   {
     k: 'Ask',
     h: 'Ask in the chat you already use.',
-    p: 'Type what you want, the way you always do — in ChatGPT, Claude, Gemini, Perplexity or Kimi.',
+    p: 'Type what you want, the way you always do: in ChatGPT, Claude, Gemini, Perplexity or Kimi.',
     at: 0,
     focus: [{ x: 225, y: 89, w: 303, h: 54, label: 'You ask, as usual', end: true }],
   },
@@ -43,7 +43,7 @@ const HOW: ScrollyStep[] = [
   {
     k: 'Run',
     h: 'Mediator runs it on your computer.',
-    p: 'It runs the tests in your project folder and types the result back into the chat — no copying, no pasting.',
+    p: 'It runs the tests in your project folder and types the result back into the chat, no copying, no pasting.',
     at: 2,
     focus: [
       { x: 257, y: 237, w: 271, h: 86, label: 'Result, typed back', below: true },
@@ -79,7 +79,7 @@ const FAQ = [
   },
   {
     q: 'Does my code leave my machine?',
-    a: 'Mediator runs locally and listens on 127.0.0.1 only. The AI sees what its tool calls read — the same things you would paste into the chat yourself, minus the pasting.',
+    a: 'Mediator runs locally and listens on 127.0.0.1 only. The AI sees what its tool calls read, the same things you would paste into the chat yourself, minus the pasting.',
   },
   {
     q: 'Can it wreck my project?',
@@ -98,7 +98,7 @@ export default function Mediator() {
         label="Product 02"
         brand="Mediator"
         title={['Your AI Chat,', 'Now an Agent']}
-        what="ChatGPT, Claude, Gemini — in the tab you already have open. Mediator lets it read your files, run your tests and fix what fails, on your machine, under rules you set. No API key."
+        what="ChatGPT, Claude, Gemini, right in the tab you already have open. Mediator lets it read your files, run your tests and fix what fails, on your machine, under rules you set. No API key."
         tags={['#MCP', '#Python', '#Local-first']}
         kind="mediator"
         product="Mediator"
@@ -114,14 +114,14 @@ export default function Mediator() {
       >
         <p>
           <strong>Mediator</strong> removes the copy-paste between your AI chat and your editor. The AI thinks, Mediator
-          orchestrates, your computer executes — and you approve anything risky.
+          orchestrates, your computer executes, and you approve anything risky.
         </p>
       </MetaBand>
 
       <Moments
         kicker="The problem"
         title={['Four of six steps', 'are you.']}
-        lead="The AI does the thinking. You carry text between two windows — for every bug, until well past midnight."
+        lead="The AI does the thinking. You carry text between two windows, for every bug, until well past midnight."
         items={[
           { a: 'Ask the AI', b: 'the AI' },
           { a: 'Copy its code', b: 'you', hot: true },
@@ -152,7 +152,7 @@ export default function Mediator() {
           {
             kicker: 'Done has to be true',
             title: ['It can’t just', 'say it’s done.'],
-            text: 'Before a task is recorded as finished, Mediator checks the record: were files changed, has anything run since, did it pass. If not, it refuses — with the exact reason and what to do next.',
+            text: 'Before a task is recorded as finished, Mediator checks the record: were files changed, has anything run since, did it pass. If not, it refuses, with the exact reason and what to do next.',
             facts: [
               { k: 'Edited, never run', v: 'refused' },
               { k: 'Changed after the last run', v: 'refused' },
@@ -163,7 +163,7 @@ export default function Mediator() {
           {
             kicker: 'Under the hood',
             title: ['Also an MCP server', 'for your editor.'],
-            text: 'Files, search, terminals, tests, git and checkpoints — one safety pipeline for all of them. Point Claude Desktop, Cursor or Cline at it and they get the same tools under the same rules.',
+            text: 'Files, search, terminals, tests, git and checkpoints: one safety pipeline for all of them. Point Claude Desktop, Cursor or Cline at it and they get the same tools under the same rules.',
             facts: [
               { k: 'Tools', v: '47' },
               { k: 'Tests', v: '800+' },

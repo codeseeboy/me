@@ -23,7 +23,7 @@ import {
 } from './medScreens'
 
 /*
- * Mediator — the film. Act 1 is the loop people live in: prompt, copy,
+ * Mediator, the film. Act 1 is the loop people live in: prompt, copy,
  * paste, run, fail, copy the error back, again, while the clock runs.
  * Then the same bug with Mediator: one request, and the AI runs the tests,
  * edits the file, is refused when it claims "done" too early, verifies,
@@ -40,12 +40,12 @@ const CAPTIONS: CapLine[] = [
   [0.4, 3.3, '11:40 PM. One failing test.', 'Your AI chat is open in the next window.'],
   [4.4, 9.0, 'You ask. You copy. You paste.'],
   [9.1, 13.5, 'You run it. It fails. You copy the error back.'],
-  [13.7, 18.4, 'Again. And again.', 'Every fix is a round trip — and you’re the one making it.'],
+  [13.7, 18.4, 'Again. And again.', 'Every fix is a round trip, and you’re the one making it.'],
   [18.7, 21.2, 'You’re not coding anymore.', 'You’re carrying text between two windows.'],
   [25.6, 28.0, 'Same bug. Now with Mediator.', 'Switch it on for this tab. Ask once.'],
   [28.2, 31.6, 'It runs your tests itself.', 'And reads the exact failure.'],
-  [31.8, 35.2, 'It fixes the code — in your files.'],
-  [35.4, 37.6, 'It can’t just say “done”.', 'Mediator checks first — and refuses.'],
+  [31.8, 35.2, 'It fixes the code, in your files.'],
+  [35.4, 37.6, 'It can’t just say “done”.', 'Mediator checks first, and refuses.'],
   [37.7, 42.8, 'So it verifies. Then it’s done.', 'No copying. No pasting. No switching windows.'],
   [43.4, 46.6, 'Something risky? It waits for you.', 'Force-push, package installs, network commands.'],
   [46.7, 49.8, 'You said no. Nothing ran.', 'And rm -rf / is blocked outright.'],
@@ -84,7 +84,7 @@ const OLD: Line[] = [
 const SUGGESTED = ['def refresh(self, token):', '    if token.expires_at < now():', '        raise TokenExpired()', '    return self.renew(token)']
 
 /* ------------------------------------------------------------------ */
-/* Act 1 — the loop                                                    */
+/* Act 1, the loop                                                    */
 /* ------------------------------------------------------------------ */
 
 function loopEditor(t: number): { lines: Line[]; focus: boolean } {
@@ -136,7 +136,7 @@ function LoopTerminal({ t }: { t: number }) {
 }
 
 function LoopChat({ t }: { t: number }) {
-  const prompt = 'My login test fails after the refactor. Here’s session.py — can you fix it?'
+  const prompt = 'My login test fails after the refactor. Here’s session.py. Can you fix it?'
   const streamed = Math.floor(tw(t, 5.6, 6.6, (x) => x) * SUGGESTED.length)
   const error = 'Still failing: AttributeError: Token has no attribute expires_at'
   let composer: ReactNode = <em>Message ChatGPT</em>
@@ -158,7 +158,7 @@ function LoopChat({ t }: { t: number }) {
       {Array.from({ length: montage }, (_, i) =>
         i % 2 === 0 ? (
           <Ai key={i}>
-            Sorry about that — try this instead:
+            Sorry about that, try this instead:
             <Code lines={['    if token.exp < now():', '        raise TokenExpired()']} />
           </Ai>
         ) : (
@@ -170,7 +170,7 @@ function LoopChat({ t }: { t: number }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Act 3 / 4 — with Mediator                                           */
+/* Act 3 / 4, with Mediator                                           */
 /* ------------------------------------------------------------------ */
 
 const FIXED: Line[] = [
@@ -234,11 +234,11 @@ function HandsChat({ t }: { t: number }) {
       {at(34.6) && <Result tone="info">edit_file: src/auth/session.py +1 −1</Result>}
       {at(35.4) && (
         <Ai>
-          Done — the bug is fixed.
+          Done, the bug is fixed.
           <Fence call={{ tool: 'finish_task' }} />
         </Ai>
       )}
-      {at(36.8) && <Result tone="bad">NOT COMPLETE — Mediator will not record this task as done yet.</Result>}
+      {at(36.8) && <Result tone="bad">NOT COMPLETE. Mediator will not record this task as done yet.</Result>}
       {at(37.6) && (
         <Ai>
           <Fence call={{ tool: 'run_tests', args: { path: 'tests' } }} />
@@ -257,7 +257,7 @@ function HandsChat({ t }: { t: number }) {
           <Fence call={{ tool: 'run_command', args: { command: 'git push --force origin main' } }} />
         </Ai>
       )}
-      {at(46.2) && <Result tone="bad">run_command: denied by the user — nothing ran.</Result>}
+      {at(46.2) && <Result tone="bad">run_command: denied by the user, nothing ran.</Result>}
     </Chat>
   )
 }
@@ -268,7 +268,7 @@ function HandsPanel({ t }: { t: number }) {
   const rows: [string, string, ('ok' | 'bad' | 'wait' | '')?][] = []
   if (t >= 28.8) rows.push(['run_tests', t < 30.4 ? 'Running pytest tests…' : '1 failed, 41 passed', t < 30.4 ? '' : 'bad'])
   if (t >= 33.0) rows.push(['edit_file', 'Edited src/auth/session.py · +1 −1', 'ok'])
-  if (t >= 36.0) rows.push(['finish_task', 'Refused — not verified since the last edit', 'bad'])
+  if (t >= 36.0) rows.push(['finish_task', 'Refused: not verified since the last edit', 'bad'])
   if (t >= 37.6) rows.push(['run_tests', t < 38.6 ? 'Running pytest tests…' : '42 passed', t < 38.6 ? '' : 'ok'])
 
   if (t >= 43.8)
@@ -287,7 +287,7 @@ function HandsPanel({ t }: { t: number }) {
   else if (t >= 36.0 && t < 37.6)
     body = (
       <div className="mf-gate">
-        <b>NOT COMPLETE — Mediator will not record this task as done yet.</b>
+        <b>NOT COMPLETE. Mediator will not record this task as done yet.</b>
         1. files changed after the last verification, so nothing has exercised the current code
       </div>
     )
@@ -375,7 +375,7 @@ function clockAt(t: number) {
 
 /* ------------------------------------------------------------------ */
 
-/** `clean` drops the captions and chapter tag — for the short loops on the site. */
+/** `clean` drops the captions and chapter tag, for the short loops on the site. */
 export function MedFilm({ clean = false }: { clean?: boolean }) {
   const t = useCurrentFrame() / FPS
 

@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, useIsActive, useRouter } from '../router'
+import { LEAVE_EVENT, Link, useIsActive, useRouter } from '../router'
 import { PROFILE } from '../data/profile'
-import { ArrowLeft, GitHubIcon, LinkedInIcon, Logo, PinIcon } from './Icons'
+import { caseBySlug } from '../data/work'
+import useSeen from '../hooks/useSeen'
+import { ArrowLeft, GitHubIcon, LOGO_PATH, LinkedInIcon, Logo, PinIcon } from './Icons'
 import Intro from './Intro'
+import Cursor from '../motion/Cursor'
+import Marquee from '../motion/Marquee'
+import { initPointerEffects } from '../motion/pointer'
 
 export const NAV = [
   { to: '/', label: 'Work' },
@@ -63,7 +68,7 @@ function Header({ dark }: { dark: boolean }) {
     <header className={`site-header${dark ? ' site-header--dark' : ''}${open ? ' site-header--open' : ''}`}>
       <div className="site-header__bar">
         <div className="site-header__left">
-          <Link className="brand" to="/" aria-label={`${PROFILE.name} — home`}>
+          <Link className="brand" to="/" aria-label={`${PROFILE.name}, home`}>
             <Logo />
           </Link>
           <span className="where">
@@ -116,12 +121,41 @@ function Header({ dark }: { dark: boolean }) {
   )
 }
 
+const clock = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: PROFILE.timeZone }).format(new Date())
+
+/**
+ * The closing frame: the two titles running as a band of poster type that
+ * follows the scroll, the address to write to, and the mark drawing itself.
+ */
 function Footer({ footRef }: { footRef: React.RefObject<HTMLElement | null> }) {
+  const [ref, seen] = useSeen<HTMLDivElement>(0.35)
+  const [time, setTime] = useState(clock)
+
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(clock()), 30_000)
+    return () => window.clearInterval(id)
+  }, [])
+
   return (
     <footer className="site-footer" ref={footRef}>
-      <div className="site-footer__inner">
+      <Marquee className="site-footer__band" items={[...PROFILE.roles]} outline />
+
+      <div ref={ref} className={`site-footer__inner${seen ? ' is-seen' : ''}`}>
+        <p className="site-footer__status">
+          <span className="live-dot" aria-hidden="true" />
+          Open to full-time roles from mid-2027
+        </p>
+
+        <a className="site-footer__mail" href={`mailto:${PROFILE.email}`} data-cursor="Write">
+          {PROFILE.email}
+        </a>
+
+        <svg className="site-footer__mark" viewBox="-1 -1 50 42" role="img" aria-label={PROFILE.name}>
+          <path d={LOGO_PATH} pathLength={1} fillRule="evenodd" />
+        </svg>
+
         <div className="site-footer__links">
-          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <a className="hdr-icon" href={PROFILE.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
             <GitHubIcon />
           </a>
@@ -129,8 +163,11 @@ function Footer({ footRef }: { footRef: React.RefObject<HTMLElement | null> }) {
             <LinkedInIcon />
           </a>
         </div>
-        <Logo className="site-footer__mark" />
-        <p className="site-footer__year">{new Date().getFullYear()}</p>
+
+        <p className="site-footer__year">
+          {PROFILE.location} · {time} {PROFILE.timeZoneLabel} · {new Date().getFullYear()}
+        </p>
+
         <nav className="site-footer__nav" aria-label="Footer">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to}>
@@ -143,15 +180,63 @@ function Footer({ footRef }: { footRef: React.RefObject<HTMLElement | null> }) {
   )
 }
 
+/** What the shutter says while it is closed: where you are going. */
+function labelFor(path: string) {
+  if (path.startsWith('/work/')) return caseBySlug(path.slice('/work/'.length))?.brand ?? 'Work'
+  if (path === '/services/privacy-guardian') return 'Privacy Guardian'
+  if (path === '/services/privacy-guardian/live') return 'Live Desktop'
+  if (path === '/services/mediator') return 'Mediator'
+  if (path === '/skills') return 'Skills'
+  return NAV.find((n) => n.to === path)?.label ?? ''
+}
+
+const COLUMNS = [0, 1, 2, 3, 4]
+
+/**
+ * The cut between pages. Five black columns rise over the page being left,
+ * carrying the name of the page being opened; the page is swapped behind
+ * them, and they carry on up and away. Back and forward skip it.
+ */
+function Shutter() {
+  const { path } = useRouter()
+  const [state, setState] = useState<{ phase: 'in' | 'out'; label: string; id: number } | null>(null)
+
+  useEffect(() => {
+    const onLeave = (e: Event) => setState({ phase: 'in', label: labelFor((e as CustomEvent<string>).detail), id: Date.now() })
+    window.addEventListener(LEAVE_EVENT, onLeave)
+    return () => window.removeEventListener(LEAVE_EVENT, onLeave)
+  }, [])
+
+  // The new page is in place: open, then get out of the way.
+  useEffect(() => {
+    setState((s) => (s?.phase === 'in' ? { ...s, phase: 'out' } : s))
+    const t = window.setTimeout(() => setState((s) => (s?.phase === 'out' ? null : s)), 950)
+    return () => window.clearTimeout(t)
+  }, [path])
+
+  if (!state) return null
+  return (
+    <div className={`shutter is-${state.phase}`} key={state.id} aria-hidden="true">
+      {COLUMNS.map((i) => (
+        <span className="shutter__col" key={i} style={{ ['--i' as string]: i }} />
+      ))}
+      <span className="shutter__label">
+        <span>{state.label}</span>
+      </span>
+    </div>
+  )
+}
+
 export default function Layout({ children }: { children: ReactNode }) {
   const { path } = useRouter()
   const main = useRef<HTMLElement>(null)
   const foot = useRef<HTMLElement>(null)
   const first = useRef(true)
   const [dark, setDark] = useState(false)
-  /** Bumped on every navigation, to replay the curtain. */
-  const [wipe, setWipe] = useState(0)
   const onCase = path.startsWith('/work/')
+
+  // Magnetic buttons and the tilting products: one set of listeners for the site.
+  useEffect(() => initPointerEffects(), [])
 
   // Keyboard and screen-reader users land on the new page, not the header.
   useEffect(() => {
@@ -160,7 +245,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       return
     }
     main.current?.focus({ preventScroll: true })
-    setWipe((n) => n + 1)
   }, [path])
 
   // The header turns white-on-black once the black footer reaches it.
@@ -205,13 +289,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <Footer footRef={foot} />
 
-      {/* A black curtain lifts off every new page, so a route change reads as
-          a cut in a film rather than a content swap. Keyed to replay. */}
-      {wipe > 0 && (
-        <div className="curtain" key={wipe} aria-hidden="true">
-          <Logo className="curtain__mark" title="" />
-        </div>
-      )}
+      {/* How far down the page you are, as a hairline under the header. */}
+      <div className={`scroll-progress${onCase ? ' scroll-progress--top' : ''}`} aria-hidden="true" />
+
+      <Shutter />
+      <Cursor />
     </>
   )
 }

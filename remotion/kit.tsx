@@ -44,7 +44,7 @@ export type Line = [number, number, string, string?]
 /** Where a caption sits: the full width, or inside one panel of a split. */
 export type CapBox = { left: number; right: number; bottom: number; r?: number }
 
-/** Big lower-third captions, word by word — the narration of the film. */
+/** Big lower-third captions, word by word, the narration of the film. */
 export function Caption({ t, lines, tone = 'dark', box }: { t: number; lines: Line[]; tone?: 'dark' | 'light'; box?: CapBox }) {
   const c = lines.find(([a, b]) => t >= a && t < b)
   if (!c) return null
@@ -278,7 +278,7 @@ const LOOK: Record<Who, { top: string; topDark: string; hair: string; skin: stri
 }
 
 /**
- * A person from behind: head, hair, shoulders — no face. Cinematic and
+ * A person from behind: head, hair, shoulders, no face. Cinematic and
  * readable at a glance, which is all a scene needs from a person.
  */
 export function Person({ who, style, tilt = 0 }: { who: Who; style?: CSSProperties; tilt?: number }) {

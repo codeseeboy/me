@@ -1,12 +1,13 @@
+import { createPortal } from 'react-dom'
 import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { Link } from '../router'
+import { Link, useRouter } from '../router'
 import useSeen from '../hooks/useSeen'
 import Showcase from './show/Showcase'
 import { ArrowRight } from './Icons'
 import SplitText from './SplitText'
 import { CASES, caseHref, type CaseStudy } from '../data/work'
 
-/** The double frame, the CASE label and the centre ticks — shared by every panel. */
+/** The double frame, the CASE label and the centre ticks, shared by every panel. */
 export function Frame({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={`case-frame ${className}`.trim()}>
@@ -52,7 +53,7 @@ export function CaseTitle({ c, as: Tag = 'h2', id }: { c: CaseStudy; as?: 'h1' |
 }
 
 /**
- * The cover content: wordmark, title, tags, the way in — and, on the case
+ * The cover content: wordmark, title, tags, the way in, and, on the case
  * page, one line saying what it is. The gallery panels stay sparse, as in
  * the reference.
  */
@@ -109,6 +110,7 @@ const placeOf = (i: number, front: number): Place =>
 // Memoised: when the front panel changes, only the panels whose place changed redraw.
 const CasePanel = memo(function CasePanel({ c, place }: { c: CaseStudy; place: Place }) {
   const [ref, seen] = useSeen<HTMLElement>(0.3)
+  const { navigate } = useRouter()
   const live = seen && (place === 'front' || place === 'next')
 
   return (
@@ -122,7 +124,8 @@ const CasePanel = memo(function CasePanel({ c, place }: { c: CaseStudy; place: P
       <Frame label={`Case ${c.num}`}>
         <div className="case-cover">
           <CoverContent c={c} id={`case-${c.slug}`} line={false} />
-          <div className="case-media studio" aria-hidden="true">
+          {/* A mouse shortcut: the title's button is the real link. */}
+          <div className="case-media studio" aria-hidden="true" data-cursor="Open" onClick={() => navigate(caseHref(c))}>
             <Showcase kind={c.media} live={live} />
           </div>
         </div>
@@ -131,9 +134,12 @@ const CasePanel = memo(function CasePanel({ c, place }: { c: CaseStudy; place: P
   )
 })
 
-/** The panel on top of the stack: the last one whose top has reached the middle of the screen. */
+/**
+ * Which panel is on top of the stack (the last one whose top has reached the
+ * middle of the screen), and whether the stack is what is on screen at all.
+ */
 function useFront(root: RefObject<HTMLDivElement | null>) {
-  const [front, setFront] = useState(-1)
+  const [state, setState] = useState({ front: -1, inView: false })
 
   useEffect(() => {
     const el = root.current
@@ -143,12 +149,14 @@ function useFront(root: RefObject<HTMLDivElement | null>) {
     const update = () => {
       raf = 0
       const mid = window.innerHeight * 0.5
-      let f = -1
+      let front = -1
       for (let i = 0; i < panels.length; i++) {
         if (panels[i].getBoundingClientRect().top > mid) break
-        f = i
+        front = i
       }
-      setFront(f)
+      const box = el.getBoundingClientRect()
+      const inView = box.top < mid && box.bottom > mid
+      setState((s) => (s.front === front && s.inView === inView ? s : { front, inView }))
     }
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -163,18 +171,52 @@ function useFront(root: RefObject<HTMLDivElement | null>) {
     }
   }, [root])
 
-  return front
+  return state
 }
 
 export default function CaseStack() {
   const ref = useRef<HTMLDivElement>(null)
-  const front = useFront(ref)
+  const { front, inView } = useFront(ref)
+
+  /** Scrolls so that panel `i` is the one on top. Every panel is the same height. */
+  const go = (i: number) => {
+    const el = ref.current
+    const first = el?.querySelector<HTMLElement>('.case-section')
+    if (!el || !first) return
+    const stuck = parseFloat(getComputedStyle(first).top) || 0
+    const top = el.getBoundingClientRect().top + window.scrollY + i * first.offsetHeight - stuck
+    window.scrollTo({ top: top + 1, behavior: 'smooth' })
+  }
+
   return (
     <div className="case-stack" id="work" ref={ref}>
       <h2 className="sr-only">Selected work</h2>
       {CASES.map((c, i) => (
         <CasePanel key={c.slug} c={c} place={placeOf(i, front)} />
       ))}
+
+      {/* The index down the right edge: where you are in the eleven, and a way to jump.
+          Portalled to the body: as a child of the stack it forced a layout on every scroll frame. */}
+      {createPortal(
+      <nav className={`stack-rail${inView ? ' is-on' : ''}`} aria-label="Projects">
+        {CASES.map((c, i) => (
+          <button
+            key={c.slug}
+            type="button"
+            className={i === front ? 'is-on' : undefined}
+            aria-current={i === front ? 'true' : undefined}
+            aria-label={`${c.num} ${c.brand}`}
+            tabIndex={inView ? 0 : -1}
+            onClick={() => go(i)}
+          >
+            <span aria-hidden="true">
+              {c.num} · {c.brand}
+            </span>
+          </button>
+        ))}
+      </nav>,
+        document.body,
+      )}
     </div>
   )
 }

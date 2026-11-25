@@ -5,7 +5,7 @@ import type { StoryVisual } from '../data/work'
 
 /**
  * The building blocks of the reference's case pages, reused by every inner
- * page: a cover, a black band of facts, and story rows — a red kicker, a
+ * page: a cover, a black band of facts, and story rows, a red kicker, a
  * paragraph, and a picture on the right when there is one worth drawing.
  */
 

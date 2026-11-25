@@ -30,8 +30,8 @@ import '../src/components/show/products.css'
 import '../src/components/show/more.css'
 
 /*
- * The hero ring's cards: one portrait still per product — the product's own
- * screen, nothing written on top — rendered from the same components the
+ * The hero ring's cards: one portrait still per product, the product's own
+ * screen, nothing written on top, rendered from the same components the
  * gallery animates, so the ring shows the real screens.
  *   npx remotion still remotion/index.ts Ring public/ring/non8.jpg --props='{"kind":"non8"}'
  */

@@ -1,9 +1,9 @@
-# Shashikant Rajput — portfolio
+# Shashikant Rajput · portfolio
 
 Source of my portfolio, live at [ezz-shashiii.vercel.app](https://ezz-shashiii.vercel.app). React, Vite and TypeScript.
 
 Four pages, each built from the same sticky framed panel. Detail lives in the deep-dive
-overlay, never on the panel itself — the panels stay sparse on purpose.
+overlay, never on the panel itself, the panels stay sparse on purpose.
 
 ## Run
 
@@ -18,8 +18,8 @@ npm run dev
 | --- | --- |
 | Work | 3D hero ring + 4 case panels (NON8, UrbanFix AI, CountX, TrustLayer AI) |
 | About | About · 2 experience panels · Toolkit · Before now |
-| Projects | One index panel — 6 curated projects, hover reveals the shot |
-| Contact | One panel — four oversized links + local clock |
+| Projects | One index panel, 6 curated projects, hover reveals the shot |
+| Contact | One panel, four oversized links + local clock |
 
 ## The design system
 
@@ -50,7 +50,7 @@ Row lists stagger off the same value, each row resolving slightly later:
 
 ## Images
 
-Placeholders live in `public/work/` — `feat-*.png` for the case panels, `ring-*.png` for the
+Placeholders live in `public/work/`, `feat-*.png` for the case panels, `ring-*.png` for the
 hero ring. Swap the files, keep the names, and nothing else changes. Portrait shots work best;
 ring cards are cropped to 1.34 : 3.02.
 

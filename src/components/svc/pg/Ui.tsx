@@ -188,7 +188,7 @@ export function LockPage({
   )
 }
 
-/** A neutral chat web app — what is on the other side of the lock. */
+/** A neutral chat web app, what is on the other side of the lock. */
 export function ChatSite({ accent = '#25a36a' }: { accent?: string }) {
   return (
     <div className="pgx-site">
@@ -217,7 +217,7 @@ export function MailSite() {
   return (
     <div className="pgx-mail">
       {[
-        ['Placement Cell', 'Interview schedule — final round'],
+        ['Placement Cell', 'Interview schedule: final round'],
         ['Bank', 'Your statement for September'],
         ['GitHub', 'Security alert on your repository'],
         ['Professor', 'Re: project report feedback'],

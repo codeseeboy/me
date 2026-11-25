@@ -1692,7 +1692,7 @@
 
 /* ================================================================== */
 /* Device realism: titanium phone bands, aluminium laptop lids, and    */
-/* cover glass that catches one soft reflection — on every mockup.     */
+/* cover glass that catches one soft reflection, on every mockup.     */
 /* ================================================================== */
 
 .stage__inner :is(.pgs__phone, .lvs__phone, .uf__phone, .hs__phone) {

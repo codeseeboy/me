@@ -21,6 +21,11 @@ const normalise = (p: string) => {
   return clean === '' ? '/' : clean
 }
 
+/** Fired on window when a link is followed; `detail` is the path being opened. */
+export const LEAVE_EVENT = 'route:leave'
+/** How long the shutter takes to close before the page behind it is swapped. */
+export const LEAVE_MS = 520
+
 /** Scroll offsets keyed by history entry, so Back returns you where you were. */
 const scrollPositions = new Map<string, number>()
 
@@ -32,6 +37,9 @@ export function Router({ children }: { children: ReactNode }) {
   /** A #fragment to scroll to once the next route has rendered. */
   const pendingHash = useRef('')
 
+  /** True while the shutter is closing over the page being left. */
+  const leaving = useRef(false)
+
   const navigate = useCallback(
     (to: string, opts?: { replace?: boolean }) => {
       const url = new URL(to, window.location.origin)
@@ -40,13 +48,26 @@ export function Router({ children }: { children: ReactNode }) {
         if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
         return
       }
-      scrollPositions.set(window.history.state?.key ?? 'initial', window.scrollY)
-      cameFromLink.current = true
-      pendingHash.current = url.hash
-      const key = String(Date.now())
-      if (opts?.replace) window.history.replaceState({ key }, '', next + url.hash)
-      else window.history.pushState({ key }, '', next + url.hash)
-      setPath(next)
+      if (leaving.current) return
+
+      const commit = () => {
+        leaving.current = false
+        scrollPositions.set(window.history.state?.key ?? 'initial', window.scrollY)
+        cameFromLink.current = true
+        pendingHash.current = url.hash
+        const key = String(Date.now())
+        if (opts?.replace) window.history.replaceState({ key }, '', next + url.hash)
+        else window.history.pushState({ key }, '', next + url.hash)
+        setPath(next)
+      }
+
+      // A redirect swaps at once. A real navigation lets the shutter close first
+      // (Layout draws it on this event), then swaps the page behind it.
+      const instant = opts?.replace || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (instant) return commit()
+      leaving.current = true
+      window.dispatchEvent(new CustomEvent(LEAVE_EVENT, { detail: next }))
+      window.setTimeout(commit, LEAVE_MS)
     },
     [],
   )

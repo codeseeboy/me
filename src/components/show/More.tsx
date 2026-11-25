@@ -9,7 +9,7 @@ import './more.css'
  */
 
 /* ================================================================== *
- * Clausewise — one question, three ways to search, one cited answer.
+ * Clausewise, one question, three ways to search, one cited answer.
  * Example from the project README: vector search puts PRC-4.1 first for
  * "ACP-4.2"; BM25 matches the id exactly.
  * ================================================================== */
@@ -79,8 +79,8 @@ export function ClauseShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * TrustLayer AI — paste an answer, check it claim by claim.
- * Score: verified +1, hallucinated −1.5, normalised — 2 of 3 → 67%.
+ * TrustLayer AI, paste an answer, check it claim by claim.
+ * Score: verified +1, hallucinated −1.5, normalised, 2 of 3 → 67%.
  * ================================================================== */
 
 export const TRUST_STEPS = [1000, 1000, 1100, 1100, 3600]
@@ -105,7 +105,7 @@ export function TrustShow({ step }: { step: number }) {
         <span className="tl__btn">Verify response</span>
         <ul className={cx('tl__log', 'sh', on(2) && 'is-on')}>
           <li>› 3 claims extracted</li>
-          <li>› Wikipedia: Eiffel Tower — found</li>
+          <li>› Wikipedia: Eiffel Tower, found</li>
           <li>› Web search: tallest structures in Europe</li>
           <li>› Judge: Llama 3.3 70B on Groq</li>
         </ul>
@@ -120,7 +120,7 @@ export function TrustShow({ step }: { step: number }) {
             <b>67%</b>
             Trust score
           </span>
-          <em>Caution — hallucination detected</em>
+          <em>Caution: hallucination detected</em>
         </div>
         <ul className="tl__claims">
           {TL_CLAIMS.map((c) => (
@@ -140,7 +140,7 @@ export function TrustShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * HealthSuite — a prescription in, the drugs found, the interaction out;
+ * HealthSuite, a prescription in, the drugs found, the interaction out;
  * the smartwatch and skin scan alongside.
  * ================================================================== */
 
@@ -176,7 +176,7 @@ export function HealthShow({ step }: { step: number }) {
           </div>
           <div className={cx('hs__alert', 'sh', on(2) && 'is-on')}>
             <strong>Interaction found</strong>
-            <p>Warfarin + Aspirin — a higher risk of bleeding. Ask your doctor before taking them together.</p>
+            <p>Warfarin + Aspirin: a higher risk of bleeding. Ask your doctor before taking them together.</p>
           </div>
           <div className="hs__tabs">
             {['Home', 'Scan', 'Meds', 'Health', 'Me'].map((t, i) => (
@@ -212,7 +212,7 @@ export function HealthShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * FormuLab — ask the team's knowledge base; answer with sources or not at all.
+ * FormuLab, ask the team's knowledge base; answer with sources or not at all.
  * Imidacloprid's water solubility (0.61 g/L at 20 °C) is the PubChem value.
  * ================================================================== */
 
@@ -251,7 +251,7 @@ export function FormulaShow({ step }: { step: number }) {
         </ul>
         <div className={cx('fl__ans', 'sh', on(2) && 'is-on')}>
           <p>
-            About <b>0.61 g/L at 20 °C</b> — low enough that suspension concentrates are the usual choice over solutions. <cite>PubChem</cite>{' '}
+            About <b>0.61 g/L at 20 °C</b>, low enough that suspension concentrates are the usual choice over solutions. <cite>PubChem</cite>{' '}
             <cite>SC_formulation_notes.pdf</cite>
           </p>
           <span className="fl__trust">Trust: high · answered from 2 sources</span>
@@ -265,7 +265,7 @@ export function FormulaShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * CareerCraft AI — one résumé in; score, gaps, roadmap and jobs out.
+ * CareerCraft AI, one résumé in; score, gaps, roadmap and jobs out.
  * ================================================================== */
 
 export const CAREER_STEPS = [900, 1000, 1000, 1000, 3600]
@@ -338,7 +338,7 @@ export function CareerShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * SQL AI Agent — a question in English; schema, SQL, answer and chart out.
+ * SQL AI Agent, a question in English; schema, SQL, answer and chart out.
  * Four regions → a pie, per the agent's own chart rule (≤ 5 categories).
  * ================================================================== */
 

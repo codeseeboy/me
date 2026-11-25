@@ -10,20 +10,26 @@ import {
   MeshBasicMaterial,
   PerspectiveCamera,
   PlaneGeometry,
+  Raycaster,
   SRGBColorSpace,
   Scene,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three'
 import { RING, type RingCard } from '../data/work'
+import { clamp, scroll } from '../motion/core'
 
 /**
  * The hero: a ring of interface cards on the inside of a cylinder, with the
  * title and two captions bent onto the same curve.
  *
  * The camera sits inside the cylinder near its back wall, so the cards at
- * the edges are closer than the one in the middle — that is what gives the
+ * the edges are closer than the one in the middle, that is what gives the
  * reference its concave, wrap-around look. Edge cards fade and blur.
+ *
+ * The ring can be handled: drag it and it spins and coasts, scroll and it
+ * turns with the page, click a card and its project opens.
  *
  * Each card is a still of one of the products, rendered from the same
  * components the case panels animate (scripts/render-films.sh makes them).
@@ -242,12 +248,17 @@ const CARD_HH = CARD_WW * (CARD_H / CARD_W)
 export default function HeroRing({
   phrases,
   captions,
+  onOpen,
 }: {
   /** Each title as [first line, second line]; wide screens join them. */
   phrases: [string, string][]
   captions: [string, string]
+  /** A card was clicked: its index in RING. */
+  onOpen?: (index: number) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
+  const open = useRef(onOpen)
+  open.current = onOpen
 
   useEffect(() => {
     const el = host.current
@@ -475,13 +486,85 @@ export default function HeroRing({
       const ro = new ResizeObserver(layout)
       ro.observe(el)
 
-      /* ---- Pointer parallax: the ring leans a little toward the cursor ---- */
+      /* ---- Pointer parallax: the ring leans toward the cursor, the figure away from it ---- */
       let px = 0
+      let py = 0
       let tx = 0
+      let ty = 0
       const onPointer = (e: PointerEvent) => {
         tx = (e.clientX / window.innerWidth - 0.5) * 2
+        ty = (e.clientY / window.innerHeight - 0.5) * 2
       }
       window.addEventListener('pointermove', onPointer, { passive: true })
+      const figure = el.parentElement?.querySelector<HTMLElement>('.hero__character') ?? null
+      let figureX = 0
+
+      /* ---- Drag to spin, click to open ---- */
+      const sharpMeshes = cards.map((c) => c.sharp)
+      const ray = new Raycaster()
+      const ndc = new Vector2()
+      /** The card under a screen point, if it is one of the clear ones in the middle. */
+      const cardAt = (cx: number, cy: number) => {
+        const r = el.getBoundingClientRect()
+        ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1)
+        ray.setFromCamera(ndc, camera)
+        for (const hit of ray.intersectObjects(sharpMeshes, false)) {
+          const mesh = hit.object as Mesh
+          if (mesh.visible && (mesh.material as MeshBasicMaterial).opacity > 0.35) return sharpMeshes.indexOf(mesh)
+        }
+        return -1
+      }
+
+      let spin = 0 // rad/s still left in the ring after a drag
+      let arrived = false
+      let dragging = false
+      let dragX = 0
+      let dragT = 0
+      let travelled = 0
+
+      const onDown = (e: PointerEvent) => {
+        if (e.button !== 0) return
+        dragging = true
+        dragX = e.clientX
+        dragT = performance.now()
+        travelled = 0
+        spin = 0
+        el.setPointerCapture(e.pointerId)
+        el.classList.add('is-grabbing')
+      }
+      const onDrag = (e: PointerEvent) => {
+        if (!dragging) {
+          if (e.pointerType === 'mouse') el.dataset.cursor = cardAt(e.clientX, e.clientY) >= 0 ? 'Open' : 'Drag'
+          return
+        }
+        const now = performance.now()
+        const dx = e.clientX - dragX
+        const dt = Math.max(1, now - dragT) / 1000
+        dragX = e.clientX
+        dragT = now
+        travelled += Math.abs(dx)
+        // One screen-height of drag turns the ring about a quarter turn.
+        const d = (dx / el.clientHeight) * 1.5
+        ring.rotation.y -= d
+        spin = spin * 0.5 + (-d / dt) * 0.5
+        if (travelled > 6) el.dataset.cursor = 'Drag'
+      }
+      const onRelease = (e: PointerEvent) => {
+        if (!dragging) return
+        dragging = false
+        el.classList.remove('is-grabbing')
+        // Held still before letting go: no coasting.
+        spin = performance.now() - dragT > 90 ? 0 : clamp(spin, -5, 5)
+        if (e.type === 'pointerup' && travelled < 6) {
+          const i = cardAt(e.clientX, e.clientY)
+          if (i >= 0) open.current?.(i % RING.length)
+        }
+      }
+      el.dataset.cursor = 'Drag'
+      el.addEventListener('pointerdown', onDown)
+      el.addEventListener('pointermove', onDrag)
+      el.addEventListener('pointerup', onRelease)
+      el.addEventListener('pointercancel', onRelease)
 
       /* ---- Frame loop. Pauses when the hero is covered or the tab is hidden ---- */
       const world = new Vector3()
@@ -517,9 +600,31 @@ export default function HeroRing({
         const dt = Math.min(0.05, (now - last) / 1000)
         last = now
 
-        if (!reduce) ring.rotation.y += dt * 0.06
+        // Once the opening sheet has lifted, the ring whirls in and settles.
+        if (!arrived && !document.documentElement.dataset.intro) {
+          arrived = true
+          if (!reduce) spin = -2.2
+        }
+        if (!reduce && !dragging) ring.rotation.y += dt * 0.06
+        if (!dragging && spin) {
+          ring.rotation.y += spin * dt
+          spin *= Math.exp(-2.4 * dt)
+          if (Math.abs(spin) < 0.003) spin = 0
+        }
+        // The page's own movement turns the ring a little too.
+        if (!reduce) ring.rotation.y += scroll.v * 0.0004
+
         px += (tx - px) * 0.04
+        py += (ty - py) * 0.04
         ring.rotation.z = 0.018 + px * 0.008
+        ring.rotation.x = 0.02 + py * 0.012
+        if (figure && !reduce) {
+          const fx = Math.round(-px * 120) / 10
+          if (fx !== figureX) {
+            figureX = fx
+            figure.style.translate = `${fx}px 0`
+          }
+        }
 
         stepTyping(now)
 
@@ -559,6 +664,12 @@ export default function HeroRing({
         cancelAnimationFrame(raf)
         ro.disconnect()
         window.removeEventListener('pointermove', onPointer)
+        el.removeEventListener('pointerdown', onDown)
+        el.removeEventListener('pointermove', onDrag)
+        el.removeEventListener('pointerup', onRelease)
+        el.removeEventListener('pointercancel', onRelease)
+        delete el.dataset.cursor
+        if (figure) figure.style.translate = ''
         io?.disconnect()
         window.removeEventListener('resize', watch)
         document.removeEventListener('visibilitychange', onVisible)

@@ -6,9 +6,9 @@ import { Callout, Caption, Chapter, Desk, EndCard, FPS, H, Laptop, Library, Poin
 import { AppBar, Phone, Pill, Toast } from './pgScreens'
 
 /*
- * Live Desktop & Control — the film. The owner is on a bus; the laptop is
+ * Live Desktop & Control, the film. The owner is on a bus; the laptop is
  * open in the library with a form due at 5 PM. On the phone they watch the
- * laptop's real screen, pinch in, tap a field, type, submit — and close the
+ * laptop's real screen, pinch in, tap a field, type, submit, and close the
  * app they left open. The app's own controls: tap is a click, the virtual
  * keyboard types, "What is open" lists apps with Lock and Close.
  */
@@ -17,11 +17,11 @@ export const LIVE_SECONDS = 36
 
 const LINES: Line[] = [
   [0.4, 4.0, 'Away from your desk?', 'Your laptop is still open in the library.'],
-  [4.1, 8.0, 'Open Live Desktop.', 'Your laptop’s real screen — on your phone.'],
+  [4.1, 8.0, 'Open Live Desktop.', 'Your laptop’s real screen, on your phone.'],
   [8.2, 13.9, 'Your laptop. In your pocket.', 'Pinch to zoom in on anything.'],
-  [14.2, 18.4, 'Then take control.', 'Tap and type — it happens on the laptop.'],
+  [14.2, 18.4, 'Then take control.', 'Tap and type. It happens on the laptop.'],
   [18.5, 22.5, 'Fill it in. Hit submit.'],
-  [22.6, 26.3, 'Done — before the 5 PM deadline.'],
+  [22.6, 26.3, 'Done, before the 5 PM deadline.'],
   [26.5, 31.8, 'Close what you left open.', 'Every app and browser tab, one tap away.'],
 ]
 
@@ -72,7 +72,7 @@ function Portal({ t }: { t: number }) {
           <span className="ps-omni">portal.college.edu/internship</span>
         </div>
         <div className="lv-form">
-          <p className="lv-form__h">Summer internship — application</p>
+          <p className="lv-form__h">Summer internship application</p>
           <p className="lv-form__due">Closes today at 5:00 PM</p>
           <label>Roll number</label>
           <span className={`lv-input${focused ? ' is-focus' : ''}`}>
@@ -199,7 +199,7 @@ function HomeView({ t }: { t: number }) {
   )
 }
 
-/** `clean` drops the captions and chapter tag — for the short loops on the site. */
+/** `clean` drops the captions and chapter tag, for the short loops on the site. */
 export function LiveFilm({ clean = false }: { clean?: boolean }) {
   const t = useCurrentFrame() / FPS
 
@@ -347,13 +347,13 @@ export function LiveFilm({ clean = false }: { clean?: boolean }) {
       <Tap t={t} at={27.8} x={closeSpotify[0]} y={closeSpotify[1]} color="#f87171" size={100} />
 
       <Callout {...(() => { const [x, y] = mirrorPt(60, 300); return { x, y } })()} dx={-200} dy={90} show={env(t, 5.0, 8.4, 0.3)} tone="green">
-        Your laptop — live
+        Your laptop, live
       </Callout>
       <Callout {...(() => { const [x, y] = laptopPt(FIELD[0], FIELD[1]); return { x, y } })()} dx={120} dy={-190} show={env(t, 15.0, 18.3, 0.3)} tone="blue">
         Your tap lands here
       </Callout>
       <Callout {...(() => { const [x, y] = laptopPt(950, 260); return { x, y } })()} dx={-160} dy={-200} show={env(t, 28.2, 31.4, 0.3)} tone="red">
-        Spotify — closed
+        Spotify closed
       </Callout>
 
       {!clean && <Chapter t={t} items={CHAPTERS} />}

@@ -28,3 +28,22 @@ export default function SplitText({ text, offset = 0 }: { text: string; offset?:
     </span>
   )
 }
+
+/**
+ * Splits a sentence into words that rise in one after another. For lines
+ * too long to hinge letter by letter. `offset` continues a count begun by
+ * an earlier part of the same sentence.
+ */
+export function Words({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <>
+      {text.split(' ').map((w, i) => (
+        <span key={i}>
+          <span className="words__w" style={{ '--w': offset + i } as CSSProperties}>
+            {w}
+          </span>{' '}
+        </span>
+      ))}
+    </>
+  )
+}

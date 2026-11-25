@@ -30,7 +30,7 @@ export default function Contact() {
       <PageCover
         kicker={`${PROFILE.location} · ${PROFILE.timeZoneLabel}`}
         title="Get In Touch"
-        lede="Email is the fastest way to reach me — I reply within a day or two. If you’re hiring, a line about the team and the problem helps more than a job description."
+        lede="Email is the fastest way to reach me. I reply within a day or two. If you’re hiring, a line about the team and the problem helps more than a job description."
       />
 
       <section className="reach" aria-label="Ways to reach me">

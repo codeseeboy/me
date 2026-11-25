@@ -52,7 +52,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Hashtags items={c.stack} />
         </Row>
 
-        <Row kicker={c.links.length ? 'See it' : 'The code is private — happy to walk you through it'}>
+        <Row kicker={c.links.length ? 'See it' : 'The code is private. Happy to walk you through it'}>
           <div className="pills">
             {c.links.map((l) => (
               <a className="pill" key={l.href} href={l.href} target="_blank" rel="noreferrer noopener">
@@ -68,7 +68,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
       {/* ---- Next case ---- */}
       <section ref={nextRef} className={`next${nextSeen ? ' is-seen' : ''}`} style={{ '--accent': next.accent } as CSSProperties}>
-        <Link className="next__link" to={caseHref(next)}>
+        <Link className="next__link" to={caseHref(next)} data-cursor="Next">
           <span className="next__label">Next case · {next.num}</span>
           <span className="case-brand">{next.brand}</span>
           <CaseTitle c={next} />

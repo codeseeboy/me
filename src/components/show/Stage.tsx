@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 /**
  * Draws a product mockup at its own design size and scales the whole thing
- * to fit its box — both width and height, never above 1:1. The mockup can
+ * to fit its box, both width and height, never above 1:1. The mockup can
  * never spill into a border, whatever the screen.
  *
  * `crop` is the part worth keeping in a narrow box (a phone): that
@@ -94,12 +94,12 @@ const SETTLE = 350
 /**
  * Steps a mockup through its story while it is active: 0, 1, 2 … last,
  * holding each for its duration. A finished screen fades out, resets while
- * nobody can see it, and fades back in on step 0 — the way a film loops,
+ * nobody can see it, and fades back in on step 0, the way a film loops,
  * never snapping back. `seamless` stories (live numbers) simply wrap.
  *
  * Before it first plays, the mockup shows its last, complete step. When it
  * stops being active it freezes where it is, and carries on from there
- * when it comes back — so nothing jumps while it slides away.
+ * when it comes back, so nothing jumps while it slides away.
  */
 export function useSteps(durations: number[], active: boolean, seamless = false) {
   const last = durations.length - 1

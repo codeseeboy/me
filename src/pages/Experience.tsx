@@ -6,7 +6,7 @@ import Education from '../components/Education'
 import { ROLES, isoMonth, monthLabel, rangeLabel, spanLabel, type Role } from '../data/profile'
 
 /* ---------------------------------------------------------------- *
- * The timeline — the whole career on one axis, before any detail.
+ * The timeline, the whole career on one axis, before any detail.
  * ---------------------------------------------------------------- */
 
 const AXIS_FROM = 2024
@@ -29,7 +29,7 @@ interface Lane {
   to?: string
 }
 
-/** Work only — education has its own place, on the About page. */
+/** Work only, education has its own place, on the About page. */
 const LANES: Lane[] = ROLES.map((r) => ({ label: r.company, sub: r.title, from: r.from, to: r.to }))
 
 function Timeline() {
@@ -89,7 +89,7 @@ function Timeline() {
  * One framed panel per role.
  * ---------------------------------------------------------------- */
 
-/** The role as a poster: when, for how long, and what kind of work — nothing about the employer's internals. */
+/** The role as a poster: when, for how long, and what kind of work, nothing about the employer's internals. */
 function RolePoster({ r }: { r: Role }) {
   const [m, y] = monthLabel(r.from).split(' ')
   return (
@@ -97,7 +97,7 @@ function RolePoster({ r }: { r: Role }) {
       <span className="role-poster__k">{r.employment}</span>
       <span className="role-poster__year">{y}</span>
       <span className="role-poster__span">
-        {m} — {r.to ? monthLabel(r.to) : 'Now'} · {spanLabel(r.from, r.to)}
+        {m} – {r.to ? monthLabel(r.to) : 'Now'} · {spanLabel(r.from, r.to)}
       </span>
       <span className="role-poster__note">{r.note}</span>
     </div>
@@ -160,7 +160,7 @@ export default function Experience() {
       <PageCover
         kicker="Career"
         title="Experience"
-        lede="Three roles, from serverless backends to multimodal generation. Employer work stays private — my own products are on the Work page."
+        lede="Three roles, from serverless backends to multimodal generation. Employer work stays private. My own products are on the Work page."
         tags={['#AI-Engineering', '#Computer-Vision', '#Backend']}
       />
 

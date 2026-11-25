@@ -1,5 +1,5 @@
 /**
- * The work. Only my own products and projects — no employer work, which
+ * The work. Only my own products and projects, no employer work, which
  * stays private. Flagship first.
  *
  * Read from the projects' own code and docs: every number is a measured
@@ -37,7 +37,7 @@ export interface CaseStudy {
   title: string[]
   titleStyle: TitleStyle
   tags: string[]
-  /** One sentence for the cover — what it is, for someone who has never heard of it. */
+  /** One sentence for the cover, what it is, for someone who has never heard of it. */
   what: string
   media: MediaKind
   /** When the product has its own page, "Deep dive" goes there instead of a case page. */
@@ -62,7 +62,7 @@ export const CASES: CaseStudy[] = [
     titleStyle: 'editorial',
     tags: ['#Local-LLMs', '#Agentic-RAG', '#Air-gapped'],
     what:
-      'A ChatGPT-class assistant in one box — chat, cited answers from your documents, image generation and voice — running on a single local GPU, with no cloud API and nothing leaving the machine.',
+      'A ChatGPT-class assistant in one box (chat, cited answers from your documents, image generation and voice) running on a single local GPU, with no cloud API and nothing leaving the machine.',
     media: 'non8',
     meta: [
       { k: 'Type', v: 'Independent product · SIH 2026' },
@@ -70,10 +70,10 @@ export const CASES: CaseStudy[] = [
       { k: 'Runs on', v: 'One 12 GB GPU · zero egress' },
     ],
     intro:
-      'is a private AI appliance for places where data may not leave the building and the machine may have no network at all. In a small product team, I designed and built its AI engine — the agent, retrieval, model serving and the guarantee that nothing goes out.',
+      'is a private AI appliance for places where data may not leave the building and the machine may have no network at all. In a small product team, I designed and built its AI engine: the agent, retrieval, model serving and the guarantee that nothing goes out.',
     story: [
       {
-        kicker: 'Everything a hosted assistant does — offline',
+        kicker: 'Everything a hosted assistant does, offline',
         body: [
           'Ask anything, or attach a PDF, Word, Excel, PowerPoint or CSV file and get a streamed answer that says where it came from: From your documents, with citations, or From general knowledge. Dictate by voice, generate an image with /image, regenerate, export, search every past chat.',
         ],
@@ -100,7 +100,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Retrieval that holds up',
         body: [
-          'Each chat gets its own FAISS index on disk, so one conversation can never read another’s files — isolation by structure, not by a filter. Dense and BM25 search run in parallel, fuse by reciprocal rank and are reranked by a local cross-encoder; scanned pages fall back to OCR.',
+          'Each chat gets its own FAISS index on disk, so one conversation can never read another’s files, isolation by structure, not by a filter. Dense and BM25 search run in parallel, fuse by reciprocal rank and are reranked by a local cross-encoder; scanned pages fall back to OCR.',
         ],
         visual: {
           kind: 'layers',
@@ -144,13 +144,13 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Answers that become files',
         body: [
-          'Ask for a report and the content streams on screen from the first second, then becomes the PDF, Word, PowerPoint or Excel file. Before this, the model wrote the whole document as hidden tool arguments and nothing appeared until it finished — one PDF took 7 minutes 45 seconds of blank screen.',
+          'Ask for a report and the content streams on screen from the first second, then becomes the PDF, Word, PowerPoint or Excel file. Before this, the model wrote the whole document as hidden tool arguments and nothing appeared until it finished. One PDF took 7 minutes 45 seconds of blank screen.',
         ],
       },
       {
         kicker: 'Equipment tags that connect',
         body: [
-          'Plant documents are organised around tag numbers. The tag graph treats 10-P-101A, 10P101A and 10 P 101 A as the same pump, links every document that mentions it, and flags a contradiction — say, two different design pressures for one tag.',
+          'Plant documents are organised around tag numbers. The tag graph treats 10-P-101A, 10P101A and 10 P 101 A as the same pump, links every document that mentions it, and flags a contradiction: say, two different design pressures for one tag.',
         ],
       },
       {
@@ -162,7 +162,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Fast on a single GPU',
         body: [
-          '“Hello” used to take 60–80 seconds. Keeping one 14B model resident instead of swapping two, warming it at start-up and letting trivial turns skip the pipeline brought it under one second — and a document question from 15.9 s to 2.6 s.',
+          '“Hello” used to take 60–80 seconds. Keeping one 14B model resident instead of swapping two, warming it at start-up and letting trivial turns skip the pipeline brought it under one second, and a document question from 15.9 s to 2.6 s.',
         ],
         visual: {
           kind: 'metrics',
@@ -176,7 +176,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Offline you can check',
         body: [
-          'Telemetry is switched off before any library loads, model loading never reaches for the internet, and a tokenizer that quietly downloaded its vocabulary was removed. Air-gap proof mode makes real connection attempts to public AI services and DNS, shows each one fail, and reads the kernel’s own drop counters — numbers the app cannot fake.',
+          'Telemetry is switched off before any library loads, model loading never reaches for the internet, and a tokenizer that quietly downloaded its vocabulary was removed. Air-gap proof mode makes real connection attempts to public AI services and DNS, shows each one fail, and reads the kernel’s own drop counters, numbers the app cannot fake.',
         ],
       },
       {
@@ -199,7 +199,7 @@ export const CASES: CaseStudy[] = [
     titleStyle: 'editorial',
     tags: ['#Rust', '#Flutter', '#Windows'],
     what:
-      'Lock the websites, apps, folders and Chrome profiles you choose on a Windows laptop — then see its screen and unlock one thing with your fingerprint, from your phone, anywhere.',
+      'Lock the websites, apps, folders and Chrome profiles you choose on a Windows laptop, then see its screen and unlock one thing with your fingerprint, from your phone, anywhere.',
     media: 'guardian',
     to: '/services/privacy-guardian',
     meta: [],
@@ -218,7 +218,7 @@ export const CASES: CaseStudy[] = [
     titleStyle: 'editorial',
     tags: ['#MCP', '#Python', '#Agents'],
     what:
-      'Connects the AI chat you already use to your files, terminal, git and tests. It runs the commands, checks its own work and asks before anything risky — with no API key.',
+      'Connects the AI chat you already use to your files, terminal, git and tests. It runs the commands, checks its own work and asks before anything risky, with no API key.',
     media: 'mediator',
     to: '/services/mediator',
     meta: [],
@@ -237,7 +237,7 @@ export const CASES: CaseStudy[] = [
     titleStyle: 'editorial',
     tags: ['#Rust', '#Win32', '#DirectWrite'],
     what:
-      'A native Windows overlay that draws live system information straight onto the desktop — in 5.3 MB of memory, and with zero wake-ups while the screen is off.',
+      'A native Windows overlay that draws live system information straight onto the desktop, in 5.3 MB of memory, and with zero wake-ups while the screen is off.',
     media: 'desk',
     meta: [
       { k: 'Type', v: 'Native Windows app · 2026' },
@@ -245,12 +245,12 @@ export const CASES: CaseStudy[] = [
       { k: 'Measured', v: '5.3 MB · 0.16% of one core' },
     ],
     intro:
-      'is a Windows desktop layer written in Rust directly against Win32 — no Electron, no browser engine, no runtime. Every decision is justified against a written performance budget, and the build enforces that budget.',
+      'is a Windows desktop layer written in Rust directly against Win32: no Electron, no browser engine, no runtime. Every decision is justified against a written performance budget, and the build enforces that budget.',
     story: [
       {
         kicker: 'One window, no render loop',
         body: [
-          'Text is drawn with DirectWrite into a small bitmap and handed to Windows through UpdateLayeredWindowIndirect. Only rows that changed are redrawn — at most four dirty rectangles — and there is no swap chain, no vsync wait and no repaint loop.',
+          'Text is drawn with DirectWrite into a small bitmap and handed to Windows through UpdateLayeredWindowIndirect. Only rows that changed are redrawn, at most four dirty rectangles, and there is no swap chain, no vsync wait and no repaint loop.',
         ],
         visual: {
           kind: 'flow',
@@ -288,7 +288,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'A budget the build enforces',
         body: [
-          'cargo xtask measure checks working set, CPU, handles, GDI and USER objects, allocations per tick and bytes written — a regression fails the build. It holds at 5.3 MB, 226 handles, 4 GDI and 6 USER objects, with zero growth across 200 repaints.',
+          'cargo xtask measure checks working set, CPU, handles, GDI and USER objects, allocations per tick and bytes written. A regression fails the build. It holds at 5.3 MB, 226 handles, 4 GDI and 6 USER objects, with zero growth across 200 repaints.',
         ],
         visual: {
           kind: 'metrics',
@@ -348,7 +348,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Two opinions, one score',
         body: [
-          'Router and specialist scores blend at a tuned 0.32 / 0.68, and an “other-veto” rule reclaims genuine reports the router weakly dismissed — fewer false negatives.',
+          'Router and specialist scores blend at a tuned 0.32 / 0.68, and an “other-veto” rule reclaims genuine reports the router weakly dismissed, fewer false negatives.',
         ],
         visual: {
           kind: 'metrics',
@@ -393,7 +393,7 @@ export const CASES: CaseStudy[] = [
     titleStyle: 'editorial',
     tags: ['#Hybrid-Search', '#Reranking', '#Local-RAG'],
     what:
-      'A search engine for company policy documents that measures three ways of searching on the same questions — and answers with a local LLM that must cite the exact clause it used.',
+      'A search engine for company policy documents that measures three ways of searching on the same questions, and answers with a local LLM that must cite the exact clause it used.',
     media: 'clause',
     meta: [
       { k: 'Type', v: 'Retrieval benchmark · 2026' },
@@ -401,7 +401,7 @@ export const CASES: CaseStudy[] = [
       { k: 'Runs', v: 'One Docker command · no API keys' },
     ],
     intro:
-      'is a small search engine over policy documents, built to measure — not assume — how much hybrid search and reranking help. Vector, hybrid and reranked search run on the same 52 clauses and the same questions, and a local LLM answers only from what was found.',
+      'is a small search engine over policy documents, built to measure, not assume, how much hybrid search and reranking help. Vector, hybrid and reranked search run on the same 52 clauses and the same questions, and a local LLM answers only from what was found.',
     story: [
       {
         kicker: 'Three ways to search, one test',
@@ -431,7 +431,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'What the numbers said',
         body: [
-          'On the evaluation set, reranking ranks best — NDCG@5 of 0.928 against 0.878 for vector — and is the only strategy with the right clause in the top three for every question. It also costs about a second per query on CPU, roughly seventeen times slower.',
+          'On the evaluation set, reranking ranks best: NDCG@5 of 0.928 against 0.878 for vector, and is the only strategy with the right clause in the top three for every question. It also costs about a second per query on CPU, roughly seventeen times slower.',
         ],
         visual: {
           kind: 'metrics',
@@ -475,7 +475,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Claim by claim',
         body: [
-          'The pasted text is broken into individual claims with the entities they mention. Each claim gets its own evidence — a Wikipedia lookup for the entity and a web search — and its own verdict, so one wrong sentence cannot hide inside a mostly correct answer.',
+          'The pasted text is broken into individual claims with the entities they mention. Each claim gets its own evidence, a Wikipedia lookup for the entity and a web search, and its own verdict, so one wrong sentence cannot hide inside a mostly correct answer.',
         ],
         visual: {
           kind: 'flow',
@@ -485,7 +485,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Strict on purpose',
         body: [
-          'A claim is either verified or treated as a hallucination. A “verified” verdict below 85% confidence is downgraded, and an absolute claim — always, never, the only — needs 90%. If no model can be reached at all, the claim cannot be verified, so it is not.',
+          'A claim is either verified or treated as a hallucination. A “verified” verdict below 85% confidence is downgraded, and an absolute claim (always, never, the only) needs 90%. If no model can be reached at all, the claim cannot be verified, so it is not.',
         ],
         visual: {
           kind: 'metrics',
@@ -551,7 +551,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Real signals, not typed numbers',
         body: [
-          'Heart rate, blood pressure and steps come from a ColorFit Pulse 2 Max smartwatch over Bluetooth Low Energy, and air quality, UV and weather come from OpenWeather — so the app can talk about the day you are actually having.',
+          'Heart rate, blood pressure and steps come from a ColorFit Pulse 2 Max smartwatch over Bluetooth Low Energy, and air quality, UV and weather come from OpenWeather, so the app can talk about the day you are actually having.',
         ],
         visual: {
           kind: 'list',
@@ -565,7 +565,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Everything a patient juggles',
         body: [
-          'Medicine planner, appointments, a prescription scanner, health records for allergies and conditions, symptom history and an assistant — one app instead of six.',
+          'Medicine planner, appointments, a prescription scanner, health records for allergies and conditions, symptom history and an assistant: one app instead of six.',
         ],
       },
     ],
@@ -590,7 +590,7 @@ export const CASES: CaseStudy[] = [
       { k: 'Stack', v: 'Next.js 16 · Appwrite' },
     ],
     intro:
-      'is decision support for formulation R&D. It keeps a team’s ingredients and formulations, helps design and troubleshoot them with AI, and searches the team’s own documents — always saying what is real data, what is AI and what came from the built-in handbook.',
+      'is decision support for formulation R&D. It keeps a team’s ingredients and formulations, helps design and troubleshoot them with AI, and searches the team’s own documents, always saying what is real data, what is AI and what came from the built-in handbook.',
     story: [
       {
         kicker: 'Answers with sources, or no answer',
@@ -605,7 +605,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'Honest about where help comes from',
         body: [
-          'The formulation wizard and troubleshooter use a live model with the team’s documents as context. If the model is unreachable they fall back to a curated handbook, and the screen says so — Live AI or Handbook mode — instead of pretending.',
+          'The formulation wizard and troubleshooter use a live model with the team’s documents as context. If the model is unreachable they fall back to a curated handbook, and the screen says so (Live AI or Handbook mode) instead of pretending.',
         ],
         visual: {
           kind: 'list',
@@ -649,7 +649,7 @@ export const CASES: CaseStudy[] = [
       {
         kicker: 'From one upload',
         body: [
-          'The résumé is parsed and scored for applicant-tracking systems, reviewed for what is missing, and turned into a step-by-step roadmap toward the role you want — with matching job listings alongside.',
+          'The résumé is parsed and scored for applicant-tracking systems, reviewed for what is missing, and turned into a step-by-step roadmap toward the role you want, with matching job listings alongside.',
         ],
         visual: {
           kind: 'flow',
@@ -731,7 +731,7 @@ export const caseBySlug = (slug: string) => CASES.find((c) => c.slug === slug)
 export const caseHref = (c: CaseStudy) => c.to ?? `/work/${c.slug}`
 
 /* ------------------------------------------------------------------ *
- * The hero ring — one card per product, each a real screen.
+ * The hero ring, one card per product, each a real screen.
  * ------------------------------------------------------------------ */
 
 export interface RingCard {

@@ -18,7 +18,7 @@ export const PROFILE = {
   linkedinHandle: 'shashikant-rajput',
 
   /** One sentence. What he does, stated plainly. */
-  summary: 'AI Engineer and Full Stack AI Developer. I build AI products end to end — the model, the backend that serves it and the app people use.',
+  summary: 'AI Engineer and Full Stack AI Developer. I build AI products end to end: the model, the backend that serves it and the app people use.',
 
   /** The second sentence, for places with room for it. */
   scope:
@@ -29,7 +29,7 @@ export const PROFILE = {
 } as const
 
 /* ------------------------------------------------------------------ *
- * Experience — newest first. Education lives separately.
+ * Experience, newest first. Education lives separately.
  * ------------------------------------------------------------------ */
 
 export interface Role {
@@ -57,7 +57,7 @@ export const ROLES: Role[] = [
     place: 'United States · Remote',
     from: '08/2026',
     points: [
-      'Building multimodal generation pipelines for commercial video and voice — planning, model selection, inference and quality checks.',
+      'Building multimodal generation pipelines for commercial video and voice: planning, model selection, inference and quality checks.',
       'Working on inference speed and evaluation for models that run in production.',
     ],
     stack: ['Python', 'PyTorch', 'LLMs', 'Diffusion models', 'Cloud GPUs'],
@@ -117,7 +117,7 @@ export const EDUCATION: Study[] = [
     short: 'SJCEM',
     qualification: 'B.Tech, Artificial Intelligence and Machine Learning · University of Mumbai',
     place: 'Palghar, Maharashtra',
-    years: '2024 — 2027',
+    years: '2024 – 2027',
     score: { value: '9.8', label: 'CGPA / 10' },
     drawing: 'sjcem',
   },
@@ -126,20 +126,20 @@ export const EDUCATION: Study[] = [
     short: 'GPM',
     qualification: 'Diploma, Computer Engineering',
     place: 'Mumbai, Maharashtra',
-    years: '2022 — 2024',
+    years: '2022 – 2024',
     score: { value: '84.33%', label: 'Diploma' },
     drawing: 'gpm',
   },
 ]
 
 /* ------------------------------------------------------------------ *
- * Skills — the résumé's five groups. Proof names the work that uses it.
+ * Skills, the résumé's five groups. Proof names the work that uses it.
  * ------------------------------------------------------------------ */
 
 export interface CapabilityGroup {
   id: string
   title: string
-  /** What this group means in practice — not a list of nouns. */
+  /** What this group means in practice, not a list of nouns. */
   summary: string
   items: string[]
   /** Case slugs (linked) or role/project names (shown plain). */
@@ -150,7 +150,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
   {
     id: 'genai',
     title: 'Generative AI',
-    summary: 'Agents, retrieval and multimodal generation — from a prompt plan to a rendered result.',
+    summary: 'Agents, retrieval and multimodal generation, from a prompt plan to a rendered result.',
     items: ['LLMs', 'Agentic Workflows', 'RAG', 'LangGraph', 'Tool Calling', 'Multimodal AI', 'Diffusion Models', 'Text-to-Speech', 'ComfyUI'],
     proof: ['non8', 'mediator', 'Addlyft'],
   },
@@ -164,14 +164,14 @@ export const CAPABILITIES: CapabilityGroup[] = [
   {
     id: 'llm-orchestration',
     title: 'LLM Orchestration',
-    summary: 'The layer around the model — which one to call, what it may say, and how you know it worked.',
+    summary: 'The layer around the model: which one to call, what it may say, and how you know it worked.',
     items: ['Model Orchestration', 'Model Routing', 'Evaluation', 'Guardrails', 'Embeddings', 'Vector Search', 'Vertex AI'],
     proof: ['non8', 'clausewise', 'trustlayer'],
   },
   {
     id: 'backend',
     title: 'Backend',
-    summary: 'The services that carry model output to a user — and the cloud they run on.',
+    summary: 'The services that carry model output to a user, and the cloud they run on.',
     items: ['Python', 'FastAPI', 'TypeScript', 'Node.js', 'REST APIs', 'Microservices', 'Docker', 'AWS', 'GCP', 'Git', 'CI/CD'],
     proof: ['urbanfix', 'privacy-guardian', 'Tenet Concepts'],
   },
@@ -185,7 +185,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
 ]
 
 /* ------------------------------------------------------------------ *
- * How I work — each principle is anchored to something that happened.
+ * How I work, each principle is anchored to something that happened.
  * ------------------------------------------------------------------ */
 
 export interface Principle {
@@ -199,14 +199,14 @@ export const PRINCIPLES: Principle[] = [
   {
     title: 'Measure it, then decide',
     body:
-      'DesktopCompanion has two complete renderers because the choice between them was too important to guess. The software path won at about 4.4 MB against 55 MB — and the build now fails if memory, CPU or handle counts drift past their budget.',
+      'DesktopCompanion has two complete renderers because the choice between them was too important to guess. The software path won at about 4.4 MB against 55 MB, and the build now fails if memory, CPU or handle counts drift past their budget.',
     evidence: 'DesktopCompanion',
     evidenceSlug: 'desktop-companion',
   },
   {
     title: 'An answer should say how sure it is',
     body:
-      'NON8 labels every answer as coming from your documents, with citations, or from general knowledge — and only claims a document when the answer actually cites one. Confidence that is not surfaced is not confidence.',
+      'NON8 labels every answer as coming from your documents, with citations, or from general knowledge, and only claims a document when the answer actually cites one. Confidence that is not surfaced is not confidence.',
     evidence: 'NON8',
     evidenceSlug: 'non8',
   },
@@ -238,10 +238,10 @@ export interface Award {
 }
 
 export const AWARDS: Award[] = [
-  { rank: '1st', title: 'National level — standards for LLM tools', org: 'Bureau of Indian Standards (BIS)', when: 'Mar 2026' },
-  { rank: 'Finalist', title: 'Top national finalist — TrustLayer AI', org: 'GFG ByteQuest', when: '2025' },
-  { rank: 'Top 10', title: 'Vibe Coding Vol. 1 — Web UI hackathon', org: 'ThreadUp', when: 'Jun 2025' },
-  { rank: 'Top 10', title: 'Hackanova 4.0 — national hackathon', org: 'Thakur College of Engineering & Technology', when: 'Feb 2025' },
+  { rank: '1st', title: 'National level: standards for LLM tools', org: 'Bureau of Indian Standards (BIS)', when: 'Mar 2026' },
+  { rank: 'Finalist', title: 'Top national finalist: TrustLayer AI', org: 'GFG ByteQuest', when: '2025' },
+  { rank: 'Top 10', title: 'Vibe Coding Vol. 1: Web UI hackathon', org: 'ThreadUp', when: 'Jun 2025' },
+  { rank: 'Top 10', title: 'Hackanova 4.0: national hackathon', org: 'Thakur College of Engineering & Technology', when: 'Feb 2025' },
 ]
 
 export interface Lead {
@@ -256,10 +256,10 @@ export const LEADERSHIP: Lead[] = [
     role: 'Computer Vision Trainer',
     org: 'Wiserli',
     when: '2026',
-    note: 'Ran a 10-day bootcamp for 80+ students — data collection, augmentation, training, evaluation and deployment of YOLO models.',
+    note: 'Ran a 10-day bootcamp for 80+ students: data collection, augmentation, training, evaluation and deployment of YOLO models.',
   },
-  { role: 'Tech Team Lead', org: 'Google Developer Groups on Campus, SJCEM', when: 'Sep 2025 — Present' },
-  { role: 'Technical Head', org: 'ASCAI — college AI & ML club', when: 'May 2025 — Present' },
+  { role: 'Tech Team Lead', org: 'Google Developer Groups on Campus, SJCEM', when: 'Sep 2025 – Present' },
+  { role: 'Technical Head', org: 'ASCAI, college AI & ML club', when: 'May 2025 – Present' },
 ]
 
 /* ------------------------------------------------------------------ *
@@ -300,4 +300,4 @@ export const spanLabel = (from: string, to?: string) => {
 }
 
 export const rangeLabel = (from: string, to?: string) =>
-  `${monthLabel(from)} — ${to ? monthLabel(to) : 'Present'}`
+  `${monthLabel(from)} – ${to ? monthLabel(to) : 'Present'}`

@@ -9,7 +9,7 @@ import './products.css'
  */
 
 /* ================================================================== *
- * Privacy Guardian — someone at your laptop; one tap on your phone.
+ * Privacy Guardian, someone at your laptop; one tap on your phone.
  * Steps 0–3 lock everything; 4–5 (the product page) unlock one thing.
  * ================================================================== */
 
@@ -54,7 +54,7 @@ export function Guardian({ step }: { step: number }) {
                 <div>
                   <p className="pgs__b">Did you send the report?</p>
                   <p className="pgs__b pgs__b--me">Sending it tonight</p>
-                  <p className="pgs__b">Ok — don’t share the link with anyone</p>
+                  <p className="pgs__b">Ok, don’t share the link with anyone</p>
                 </div>
               </div>
               <div className={cx('pgs__lock', locked && 'is-on')}>
@@ -127,8 +127,8 @@ export function Guardian({ step }: { step: number }) {
             Lock Private
           </button>
           <span className={cx('pgs__tap', on(1) && !on(2) && 'is-on')} />
-          <span className={cx('pgs__toast', on(3) && !on(4) && 'is-on')}>Locked — 2 resources</span>
-          <span className={cx('pgs__toast', 'pgs__toast--open', unlocked && 'is-on')}>Unlocked — WhatsApp Web</span>
+          <span className={cx('pgs__toast', on(3) && !on(4) && 'is-on')}>Locked: 2 resources</span>
+          <span className={cx('pgs__toast', 'pgs__toast--open', unlocked && 'is-on')}>Unlocked: WhatsApp Web</span>
 
           <div className={cx('pgs__sheet', on(4) && !unlocked && 'is-on')}>
             <span className="pgs__sk">Authentication required</span>
@@ -153,7 +153,7 @@ export function Guardian({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * Mediator — the AI asks for a tool; Mediator runs it and answers back.
+ * Mediator, the AI asks for a tool; Mediator runs it and answers back.
  * Steps 0–4 fix a bug; 5 (the product page) asks before a force-push.
  * ================================================================== */
 
@@ -266,7 +266,7 @@ export function MediatorShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * Live Desktop — the laptop's real screen on the phone; tap, type, close.
+ * Live Desktop, the laptop's real screen on the phone; tap, type, close.
  * ================================================================== */
 
 export const LIVE_STEPS = [1600, 900, 1300, 1100, 1300, 3200]
@@ -289,7 +289,7 @@ function LiveScreen({ step, mirror = false }: { step: number; mirror?: boolean }
           <span>portal.college.edu/internship</span>
         </div>
         <div className="lvs__form">
-          <strong>Summer internship — application</strong>
+          <strong>Summer internship application</strong>
           <small>Closes today, 5:00 PM</small>
           <span className="lvs__label">Roll number</span>
           <span className={cx('lvs__field', on(1) && 'is-focus')}>
@@ -357,7 +357,7 @@ export function LiveShow({ step }: { step: number }) {
             <span className="lvs__sk">Open applications</span>
             <div className="lvs__app">
               Google Chrome
-              <small>Summer internship — application</small>
+              <small>Summer internship application</small>
             </div>
             <div className="lvs__app">
               Spotify
@@ -369,7 +369,7 @@ export function LiveShow({ step }: { step: number }) {
             </div>
             <div className="lvs__app lvs__app--sys">
               File Explorer
-              <small>Part of Windows — cannot be locked.</small>
+              <small>Part of Windows, cannot be locked.</small>
             </div>
           </div>
           <span className={cx('lvs__toast', on(5) && 'is-on')}>Closed Spotify.</span>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders the three product films (1080p) with their posters, and the hero
-# ring's cards — portrait stills of each product, drawn from the same
+# ring's cards, portrait stills of each product, drawn from the same
 # components the gallery animates.
 #   bash scripts/render-films.sh          films (if missing), posters, ring cards
 #   bash scripts/render-films.sh posters  posters and ring cards only

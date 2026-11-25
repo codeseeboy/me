@@ -3,13 +3,13 @@ import { PROFILE } from '../../data/profile'
 
 /**
  * The only call to action on a service page. Neither service is public, so
- * there is no demo, no repository and no sign-up — only a direct request,
+ * there is no demo, no repository and no sign-up, only a direct request,
  * pre-addressed so the visitor just has to say who they are.
  *
  * "pill" is the site's own black pill; "pill-light" the same on a black band.
  */
 export default function RequestAccess({ product, tone }: { product: string; tone: 'pg' | 'med' | 'pill' | 'pill-light' }) {
-  const subject = encodeURIComponent(`Access request — ${product}`)
+  const subject = encodeURIComponent(`Access request: ${product}`)
   const body = encodeURIComponent(
     `Hi Shashikant,\n\nI'd like to use ${product}.\n\nWho I am:\nWhat I want to use it for:\n`,
   )

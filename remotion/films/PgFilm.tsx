@@ -30,7 +30,7 @@ import {
 import { Blocked, Chats, Chrome, Desktop, Folder, HomeScreen, Inbox, Locked, Phone, Toast, UnlockScreen, Video, type Tab } from './pgScreens'
 
 /*
- * Privacy Guardian — the film. A library desk, a laptop left open, and
+ * Privacy Guardian, the film. A library desk, a laptop left open, and
  * someone else sitting down. Then the owner, somewhere else, sees what is
  * open, locks it with one tap, and later unlocks just one thing with a
  * fingerprint. Every screen and string is the product's own.
@@ -40,23 +40,23 @@ export const PG_SECONDS = 58
 
 const TABS: Tab[] = [
   { id: 'wa', title: 'WhatsApp', color: '#25d366' },
-  { id: 'gm', title: 'Inbox — Gmail', color: '#ea4335' },
+  { id: 'gm', title: 'Inbox · Gmail', color: '#ea4335' },
   { id: 'yt', title: 'YouTube', color: '#ff0033' },
 ]
 const URL: Record<string, string> = { wa: 'web.whatsapp.com', gm: 'mail.google.com', yt: 'www.youtube.com' }
 
 const LINES: Line[] = [
-  [0.4, 5.4, 'You step away for two minutes.', 'Your laptop stays open — and signed in to everything.'],
+  [0.4, 5.4, 'You step away for two minutes.', 'Your laptop stays open, and signed in to everything.'],
   [5.8, 9.2, 'Someone else sits down.'],
   [9.4, 12.8, 'Your private chats are right there.'],
   [12.9, 16.9, 'So is your mail.', 'Bank statements. Offer letters. All of it.'],
   [17.4, 22.3, 'On your phone, you see what’s open.', 'Privacy Guardian shows your laptop’s tabs and apps.'],
-  [22.4, 27.2, 'One tap: Lock Private.', 'Everything you protect locks — instantly.'],
+  [22.4, 27.2, 'One tap: Lock Private.', 'Everything you protect locks, instantly.'],
   [27.6, 33.4, 'Incognito. The app. The folder.'],
-  [33.5, 38.8, 'Every way in hits the same lock.', 'Enforced by Windows and the browser — not a pop-up.'],
+  [33.5, 38.8, 'Every way in hits the same lock.', 'Enforced by Windows and the browser, not a pop-up.'],
   [39.2, 44.0, 'The rest of the laptop still works.', 'They can watch YouTube. They can’t read your life.'],
   [45.2, 48.6, 'Back at your desk?'],
-  [48.7, 52.9, 'One fingerprint. Just what you need.', 'Approved on your phone — for this one request.'],
+  [48.7, 52.9, 'One fingerprint. Just what you need.', 'Approved on your phone, for this one request.'],
 ]
 
 const CHAPTERS: [number, number, string][] = [
@@ -262,7 +262,7 @@ function World({ t, cam, vw, vh }: { t: number; cam: Cam; vw: number; vh: number
   )
 }
 
-/** `clean` drops the captions and chapter tag — for the short loops on the site. */
+/** `clean` drops the captions and chapter tag, for the short loops on the site. */
 export function PgFilm({ clean = false }: { clean?: boolean }) {
   const t = useCurrentFrame() / FPS
   const split = tw(t, 17.0, 18.2) - tw(t, 27.0, 28.0)

@@ -4,7 +4,7 @@ import './scenes.css'
 
 /*
  * The feature panels' pictures: real screens, drawn at a fixed design size
- * and scaled by <Stage>. Every message is the product's own wording —
+ * and scaled by <Stage>. Every message is the product's own wording,
  * pg-blocker's message box, Windows' own errors, Mediator's completion
  * check, the phone app's "What is open" sheet.
  */
@@ -71,7 +71,7 @@ function BlockedBox({ app, style }: { app: string; style?: CSSProperties }) {
 /* Privacy Guardian                                                    */
 /* ------------------------------------------------------------------ */
 
-/** Three ways in — an Incognito tab, the app, the folder — and the same lock on each. */
+/** Three ways in, an Incognito tab, the app, the folder, and the same lock on each. */
 export function EveryWayIn() {
   return (
     <Scene>
@@ -224,7 +224,7 @@ export function PolicyLog() {
   )
 }
 
-/** The AI says it is done; Mediator's completion check says it is not — in its own words. */
+/** The AI says it is done; Mediator's completion check says it is not, in its own words. */
 export function NotDoneYet() {
   return (
     <Scene>
@@ -245,7 +245,7 @@ export function NotDoneYet() {
             {'{"tool":"finish_task"}'}
           </code>
           <div className="scn-chat__res is-bad scn-in" style={d(2)}>
-            <b>NOT COMPLETE — Mediator will not record this task as done yet.</b>
+            <b>NOT COMPLETE. Mediator will not record this task as done yet.</b>
             <span>1. files changed after the last verification, so nothing has exercised the current code</span>
             <span>&nbsp;&nbsp;&nbsp;→ Re-run the tests or build now that the latest edits are in place.</span>
           </div>
@@ -350,7 +350,7 @@ export function HonestSheet() {
           <b className="scn-live__h">What is open</b>
           <span className="scn-live__k">Open applications</span>
           <p className="scn-live__card">
-            The laptop could not list what is open. That usually means the desktop helper is not running — nothing is
+            The laptop could not list what is open. That usually means the desktop helper is not running, so nothing is
             shown rather than the wrong thing.
           </p>
         </div>
