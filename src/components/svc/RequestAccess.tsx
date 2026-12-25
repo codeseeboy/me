@@ -2,8 +2,9 @@ import '../../styles/svc.css'
 import { PROFILE } from '../../data/profile'
 
 /**
- * The only call to action on a service page. Neither service is public, so
- * there is no demo, no repository and no sign-up, only a direct request,
+ * The call to action for a service that is not public (Mediator has a download
+ * instead, see Download.tsx). There is
+ * no demo, no repository and no sign-up, only a direct request,
  * pre-addressed so the visitor just has to say who they are.
  *
  * "pill" is the site's own black pill; "pill-light" the same on a black band.

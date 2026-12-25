@@ -81,6 +81,7 @@ export function ProductCover({
   kind,
   product,
   film,
+  action,
 }: {
   label: string
   brand: string
@@ -90,6 +91,8 @@ export function ProductCover({
   kind: ShowKind
   product: string
   film?: Film
+  /** Replaces the access request, for a product that can be downloaded. */
+  action?: ReactNode
 }) {
   const [ref, seen] = useSeen<HTMLElement>(0.05, 400)
   return (
@@ -122,7 +125,7 @@ export function ProductCover({
               ))}
             </p>
             <div className="pp-actions" style={{ ['--k' as string]: 4 }}>
-              <RequestAccess product={product} tone="pill" />
+              {action ?? <RequestAccess product={product} tone="pill" />}
               {film && <FilmButton film={film} />}
             </div>
           </div>
@@ -285,13 +288,13 @@ export function ProductFaq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /** The one call to action, on black. */
-export function ProductCta({ title, line, product }: { title: string; line: string; product: string }) {
+export function ProductCta({ title, line, product, action }: { title: string; line: string; product: string; action?: ReactNode }) {
   const [ref, seen] = useSeen<HTMLElement>(0.3)
   return (
     <section ref={ref} className={`pp-cta${seen ? ' is-seen' : ''}`}>
       <h2 className="pp-cta__title">{title}</h2>
       <p className="pp-cta__line">{line}</p>
-      <RequestAccess product={product} tone="pill-light" />
+      {action ?? <RequestAccess product={product} tone="pill-light" />}
     </section>
   )
 }

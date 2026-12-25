@@ -530,6 +530,112 @@
   }
 }
 
+/* ---------- Download and setup ---------- */
+
+.pp-dl {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+  padding: clamp(84px, 11vw, 150px) var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.pp-dl__lead {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pp-dl__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pp-dl__check {
+  max-width: 520px;
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pp-dl__check summary {
+  width: fit-content;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pp-dl__check p {
+  margin: 12px 0;
+}
+
+.pp-dl__check span {
+  display: block;
+  margin-top: 12px;
+}
+
+.pp-dl code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--black);
+  overflow-wrap: anywhere;
+}
+
+.pp-dl__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--black);
+}
+
+.pp-dl__steps li {
+  display: grid;
+  grid-template-columns: clamp(36px, 4vw, 64px) minmax(0, 1fr);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pp-dl__n {
+  font-family: var(--display);
+  font-size: clamp(2rem, 2.8vw, 2.8rem);
+  line-height: 0.95;
+  color: var(--accent);
+}
+
+.pp-dl__steps h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pp-dl__steps p {
+  max-width: 60ch;
+  margin-top: 8px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pp-dl__steps b {
+  font-weight: 600;
+  color: var(--black);
+}
+
+@media (max-width: 860px) {
+  .pp-dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- Straight answers ---------- */
 
 .pp-faq {

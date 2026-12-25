@@ -50,7 +50,7 @@ function meta(path: string): { title: string; description: string } {
     case '/services':
       return {
         title: `Services · ${SITE}`,
-        description: 'Privacy Guardian and Mediator: two products designed and built end to end. Access by request.',
+        description: 'Privacy Guardian and Mediator: two products designed and built end to end. Mediator can be downloaded for Windows.',
       }
     case '/services/privacy-guardian':
       return {

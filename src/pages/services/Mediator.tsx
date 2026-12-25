@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import { MetaBand } from '../../components/Story'
 import { MediatorShow } from '../../components/show/Showcase'
-import { Features, HowItWorks, Moments, NextProduct, ProductCover, ProductCta, ProductFaq, Setup } from '../../components/svc/ProductPage'
+import Download, { DownloadButton, type GuideStep } from '../../components/svc/Download'
+import { Features, HowItWorks, Moments, NextProduct, ProductCover, ProductCta, ProductFaq } from '../../components/svc/ProductPage'
 import { McpConfig, NotDoneYet, PolicyLog } from '../../components/svc/Scenes'
 import type { ScrollyStep } from '../../components/svc/Scrolly'
 
@@ -66,10 +67,60 @@ const HOW: ScrollyStep[] = [
   },
 ]
 
-const SETUP = [
-  { h: 'Start it in your project', p: 'Mediator runs on your own computer, next to your code, and opens a small control center in your browser.' },
-  { h: 'Switch it on in your AI tab', p: 'Add the Chrome extension and flip one switch in the chat you use. No API key, no new account.' },
-  { h: 'Ask for the work', p: 'Describe the bug or the feature. Watch it run, and approve anything risky.' },
+/* Short form of docs/23_USER_GUIDE.md in the Mediator repository; keep the two in step. */
+const STEPS: GuideStep[] = [
+  {
+    h: 'Install Mediator',
+    body: <p>Open the file you downloaded and follow the installer. It needs no admin rights.</p>,
+  },
+  {
+    h: 'Add your licence key',
+    body: (
+      <p>
+        Open <b>Mediator</b> from the Start menu. It shows a Machine ID that starts with <code>MC-</code>. Send me that ID
+        and I will send back a file named <code>license.key</code>. Copy it into the{' '}
+        <b>Mediator install folder</b>, which is also in the Start menu, and open Mediator again.
+      </p>
+    ),
+  },
+  {
+    h: 'Add the browser extension',
+    body: (
+      <p>
+        Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and choose the{' '}
+        <code>extension</code> folder inside the install folder.
+      </p>
+    ),
+  },
+  {
+    h: 'Connect it',
+    body: (
+      <p>
+        Keep the Mediator window open and copy its <b>Token</b>. Click the Mediator icon in the browser, open{' '}
+        <b>Connection settings</b>, paste the token and click <b>Save &amp; connect</b>. The token is a password for your
+        computer, so never share it.
+      </p>
+    ),
+  },
+  {
+    h: 'Switch it on in a chat',
+    body: (
+      <p>
+        Open your AI chat and click the Mediator icon. Choose your project next to <b>Folder</b>, turn on{' '}
+        <b>Let the AI use your tools here</b> and click <b>Send setup message to the chat</b>. Do this step again for each
+        new chat.
+      </p>
+    ),
+  },
+  {
+    h: 'Ask for the work',
+    body: (
+      <p>
+        “Run the tests and fix whatever fails.” Risky actions wait for your answer. To stop the AI, click{' '}
+        <b>Stop agent</b>.
+      </p>
+    ),
+  },
 ]
 
 const FAQ = [
@@ -79,7 +130,11 @@ const FAQ = [
   },
   {
     q: 'Does my code leave my machine?',
-    a: 'Mediator runs locally and listens on 127.0.0.1 only. The AI sees what its tool calls read, the same things you would paste into the chat yourself, minus the pasting.',
+    a: 'Mediator runs locally and listens on 127.0.0.1 only. What the AI reads goes into your chat, so the chat site receives it, the same as if you had pasted it. Do not use it on files you would not paste there.',
+  },
+  {
+    q: 'Do the chat sites allow this?',
+    a: 'Some chat sites restrict automated use in their terms, and an account that breaks them can be limited. Read the terms of the site you use before you start.',
   },
   {
     q: 'Can it wreck my project?',
@@ -103,6 +158,7 @@ export default function Mediator() {
         kind="mediator"
         product="Mediator"
         film={FILM}
+        action={<DownloadButton />}
       />
 
       <MetaBand
@@ -134,14 +190,14 @@ export default function Mediator() {
 
       <HowItWorks title="Hands off the clipboard." steps={HOW} crop={[0, 0, 540, 560]} render={(step) => <MediatorShow step={step} />} />
 
-      <Setup title="Three steps to hands-free." steps={SETUP} />
+      <Download steps={STEPS} />
 
       <Features
         items={[
           {
             kicker: 'You stay in charge',
             title: ['One policy for', 'every command.'],
-            text: 'Every tool call passes the same rules. Safe work just runs, risky work waits for you, catastrophic commands never run, and a path outside the project you opened is refused. Each change is checkpointed for undo.',
+            text: 'Every tool call passes the same rules. Safe work just runs, risky work waits for you, catastrophic commands never run, and opening a file outside your project asks you first. Each change is checkpointed for undo.',
             facts: [
               { k: 'pytest tests', v: 'runs' },
               { k: 'pip install · git push --force', v: 'asks you first' },
@@ -165,8 +221,8 @@ export default function Mediator() {
             title: ['Also an MCP server', 'for your editor.'],
             text: 'Files, search, terminals, tests, git and checkpoints: one safety pipeline for all of them. Point Claude Desktop, Cursor or Cline at it and they get the same tools under the same rules.',
             facts: [
-              { k: 'Tools', v: '47' },
-              { k: 'Tests', v: '800+' },
+              { k: 'Tools', v: '57' },
+              { k: 'Tests', v: '1,900+' },
               { k: 'API keys', v: 'none' },
             ],
             scene: <McpConfig />,
@@ -178,8 +234,9 @@ export default function Mediator() {
 
       <ProductCta
         title="Give your AI hands."
-        line="Mediator is not public yet. Tell me what you are building and I will get you access."
+        line="Download it for Windows. You need a licence key to run it: send me your Machine ID and I will send you one."
         product="Mediator"
+        action={<DownloadButton tone="light" />}
       />
 
       <NextProduct

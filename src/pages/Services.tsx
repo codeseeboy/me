@@ -29,7 +29,7 @@ export default function Services() {
       <PageCover
         kicker="Services"
         title="Built By Me"
-        lede="Two products I designed and built end to end. Neither is public. Each page shows exactly what it does, and access is by request."
+        lede="Two products I designed and built end to end. Each page shows exactly what it does. Mediator can be downloaded; Privacy Guardian is by request."
       />
 
       <section className="svc-doors">
