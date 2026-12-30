@@ -117,7 +117,8 @@ const STEPS: GuideStep[] = [
     body: (
       <p>
         “Run the tests and fix whatever fails.” Risky actions wait for your answer. To stop the AI, click{' '}
-        <b>Stop agent</b>.
+        <b>Stop agent</b>. To see your files and what the AI changed beside the chat, open <b>Mediator IDE</b> at{' '}
+        <code>127.0.0.1:8765/ide</code>.
       </p>
     ),
   },
@@ -222,7 +223,7 @@ export default function Mediator() {
             text: 'Files, search, terminals, tests, git and checkpoints: one safety pipeline for all of them. Point Claude Desktop, Cursor or Cline at it and they get the same tools under the same rules.',
             facts: [
               { k: 'Tools', v: '57' },
-              { k: 'Tests', v: '1,900+' },
+              { k: 'Tests', v: '2,000+' },
               { k: 'API keys', v: 'none' },
             ],
             scene: <McpConfig />,
