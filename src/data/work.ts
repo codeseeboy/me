@@ -750,7 +750,7 @@ export const CASES: CaseStudy[] = [
       },
     ],
     stack: ['Python', 'FastAPI', 'SQLGlot', 'PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB', 'Ollama', 'React', 'TypeScript', 'Docker'],
-    links: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/codeseeboy/dbchat' }],
   },
   {
     slug: 'bolke-khata',
