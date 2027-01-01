@@ -9,7 +9,7 @@
 export type TitleStyle = 'editorial' | 'display'
 
 /** What the media column draws: a live, animated rendering of the product. */
-export type MediaKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'sql'
+export type MediaKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat'
 
 export interface StoryVisual {
   kind: 'flow' | 'layers' | 'metrics' | 'list' | 'quote'
@@ -676,51 +676,80 @@ export const CASES: CaseStudy[] = [
   },
   /* ------------------------------------------------------------------ */
   {
-    slug: 'sql-agent',
+    slug: 'dbchat',
     num: '11',
-    brand: 'SQL AI Agent',
-    accent: '#0e7490',
-    title: ['Ask Your Database', 'in Plain English'],
+    brand: 'DBChat',
+    accent: '#0b6b57',
+    title: ['Ask Your Databases', 'in Plain English'],
     titleStyle: 'editorial',
-    tags: ['#Text-to-SQL', '#LLMs', '#React'],
+    tags: ['#Text-to-SQL', '#Local-LLMs', '#FastAPI'],
     what:
-      'Ask a business question in plain English; the agent reads the live database schema, writes the SQL, runs it, explains the answer and picks the right chart.',
-    media: 'sql',
+      'Ask a business question in plain English; the agent finds the right tables, queries one or several databases, and returns the answer, the rows, a chart and the query it used.',
+    media: 'dbchat',
     meta: [
-      { k: 'Type', v: 'Personal project · 2025' },
+      { k: 'Type', v: 'Personal project · 2026' },
       { k: 'Role', v: 'Built end to end' },
-      { k: 'Stack', v: 'React · Express · PostgreSQL' },
+      { k: 'Stack', v: 'FastAPI · React · Docker' },
     ],
     intro:
-      'is a conversational analyst over a SQL database. It works from the real schema, not a guess, and you can choose which model writes the query.',
+      'is a chatbot service for company data that may sit in several databases at once. It runs on a local model or a hosted one, and a website adds it with one script tag.',
     story: [
       {
-        kicker: 'Schema first',
+        kicker: 'One question, several databases',
         body: [
-          'Before writing SQL, the agent reads every table and column from the database itself and puts that schema in the prompt. GPT-4o or Claude 3 Haiku writes the query, behind a rate limiter with retries; the result comes back as a plain-English answer.',
+          'Support tickets live in one database and customers in another. The agent queries each of them, then joins the results in a private in-memory database. It speaks PostgreSQL, MySQL, SQL Server and MongoDB, and a new database or another model is a change in a config file, not in the code.',
         ],
         visual: {
           kind: 'flow',
-          items: [{ k: 'Question' }, { k: 'Read schema' }, { k: 'Write SQL' }, { k: 'Run' }, { k: 'Explain' }, { k: 'Chart' }],
+          items: [{ k: 'Question' }, { k: 'Find tables' }, { k: 'Query each' }, { k: 'Combine' }, { k: 'Explain' }, { k: 'Chart' }],
+        },
+      },
+      {
+        kicker: 'The model is never trusted',
+        body: [
+          'The LLM never gets a password or a connection. Every query it writes is parsed and checked against an allowlist, narrowed to the tables and rows that user may see, and run through a read-only login. For each database, a setting decides whether the model may see the rows at all.',
+        ],
+        visual: {
+          kind: 'layers',
+          layers: [
+            { label: 'Check', nodes: ['SQLGlot parser', 'Read-only allowlist'] },
+            { label: 'Narrow', nodes: ['Tables and rows per role', 'Masked columns'] },
+            { label: 'Run', nodes: ['Read-only login', 'Row limit', 'Timeout'] },
+            { label: 'Record', nodes: ['Audit log'] },
+          ],
+        },
+      },
+      {
+        kicker: 'Scored against known answers',
+        body: [
+          'An accuracy check asks the real model questions and compares its rows with those of a query known to be right. In the last run, a 12B model on one local GPU got all 38 right, across the four database types and across databases.',
+        ],
+        visual: {
+          kind: 'metrics',
+          items: [
+            { k: '38/38', v: 'questions right' },
+            { k: '4', v: 'database types' },
+            { k: '492', v: 'automated tests' },
+          ],
         },
       },
       {
         kicker: 'The right chart for the answer',
         body: [
-          'Chosen from the columns that actually came back: dates and months become a line chart; categories or regions become a pie when there are five or fewer, otherwise a bar chart; anything else stays a table.',
+          'Chosen from the rows that actually came back. Averages and top lists never become a pie, because they are not parts of a whole.',
         ],
         visual: {
           kind: 'list',
           items: [
             { k: 'Dates + numbers', v: 'line chart' },
-            { k: 'Up to 5 categories', v: 'pie chart' },
-            { k: 'More categories', v: 'bar chart' },
+            { k: 'Up to 5 parts of a whole', v: 'pie chart' },
+            { k: 'Other categories', v: 'bar chart' },
             { k: 'Anything else', v: 'table' },
           ],
         },
       },
     ],
-    stack: ['TypeScript', 'React', 'Express', 'PostgreSQL', 'Supabase', 'OpenAI', 'Claude', 'Chart.js'],
+    stack: ['Python', 'FastAPI', 'SQLGlot', 'PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB', 'Ollama', 'React', 'TypeScript', 'Docker'],
     links: [],
   },
 ]
@@ -751,5 +780,5 @@ export const RING: RingCard[] = [
   { name: 'HealthSuite', img: '/ring/health.jpg' },
   { name: 'FormuLab', img: '/ring/formula.jpg' },
   { name: 'CareerCraft AI', img: '/ring/career.jpg' },
-  { name: 'SQL AI Agent', img: '/ring/sql.jpg' },
+  { name: 'DBChat', img: '/ring/dbchat.jpg' },
 ]

@@ -11,8 +11,8 @@ import {
   FormulaShow,
   HEALTH_STEPS,
   HealthShow,
-  SQL_STEPS,
-  SqlShow,
+  DBCHAT_STEPS,
+  DbchatShow,
   TRUST_STEPS,
   TrustShow,
 } from './More'
@@ -299,7 +299,7 @@ export const SIZE: Record<ShowKind, [number, number]> = {
   health: [880, 560],
   formula: [880, 560],
   career: [880, 560],
-  sql: [880, 560],
+  dbchat: [880, 560],
 }
 
 const DURATIONS: Record<ShowKind, number[]> = {
@@ -314,7 +314,7 @@ const DURATIONS: Record<ShowKind, number[]> = {
   health: HEALTH_STEPS,
   formula: FORMULA_STEPS,
   career: CAREER_STEPS,
-  sql: SQL_STEPS,
+  dbchat: DBCHAT_STEPS,
 }
 
 /** One mockup frozen at a given step, for the scroll-driven stories on the product pages. */
@@ -340,8 +340,8 @@ export function ShowAt({ kind, step }: { kind: ShowKind; step: number }) {
       return <FormulaShow step={step} />
     case 'career':
       return <CareerShow step={step} />
-    case 'sql':
-      return <SqlShow step={step} />
+    case 'dbchat':
+      return <DbchatShow step={step} />
     default:
       return <Civic step={step} />
   }
@@ -363,7 +363,7 @@ export const CROP: Partial<Record<ShowKind, [number, number, number, number]>> =
   health: [60, 0, 310, 560],
   formula: [190, 0, 690, 560],
   career: [170, 0, 710, 560],
-  sql: [0, 0, 880, 560],
+  dbchat: [0, 0, 880, 560],
 }
 
 /**
@@ -411,7 +411,7 @@ const CAPTIONS: Record<ShowKind, string[]> = {
   health: ['A prescription', 'Drugs found in the text', 'Interaction flagged', 'Live readings from the watch', 'Skin scan, ranked'],
   formula: ['A chemist asks a question', 'Sources found', 'Answered, with its sources', 'Marked for validation before lab use'],
   career: ['Résumé uploaded', 'Scored for applicant tracking', 'What the role still needs', 'A roadmap to get there', 'Matching jobs'],
-  sql: ['A question in plain English', 'Reads the schema', 'Writes the SQL', 'Answers in a sentence', 'Charts the result'],
+  dbchat: ['A question in plain English', 'Queries both databases', 'Combines the results', 'Answers in a sentence', 'Charts the result'],
 }
 
 export default function Showcase({ kind, live }: { kind: ShowKind; live: boolean }) {

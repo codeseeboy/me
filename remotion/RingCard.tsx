@@ -20,8 +20,8 @@ import {
   FormulaShow,
   HEALTH_STEPS,
   HealthShow,
-  SQL_STEPS,
-  SqlShow,
+  DBCHAT_STEPS,
+  DbchatShow,
   TRUST_STEPS,
   TrustShow,
 } from '../src/components/show/More'
@@ -36,7 +36,7 @@ import '../src/components/show/more.css'
  *   npx remotion still remotion/index.ts Ring public/ring/non8.jpg --props='{"kind":"non8"}'
  */
 
-export type RingKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'sql'
+export type RingKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat'
 
 const last = (a: number[]) => a.length - 1
 
@@ -51,7 +51,7 @@ const BG: Record<RingKind, string> = {
   health: 'linear-gradient(170deg,#e0e7ff,#c7d2fe)',
   formula: '#0a0e1a',
   career: '#f8fafc',
-  sql: '#0f172a',
+  dbchat: '#171d1c',
 }
 
 /* Portrait versions of the landscape screens: the side panels step aside. */
@@ -102,7 +102,7 @@ const CLS: Record<RingKind, string> = {
   health: 'rc--hs',
   formula: 'rc--fl',
   career: 'rc--cc',
-  sql: 'rc--sq',
+  dbchat: 'rc--sq',
 }
 
 export function RingCard({ kind }: { kind: RingKind }) {
@@ -117,7 +117,7 @@ export function RingCard({ kind }: { kind: RingKind }) {
   else if (kind === 'health') body = <HealthShow step={last(HEALTH_STEPS)} />
   else if (kind === 'formula') body = <FormulaShow step={last(FORMULA_STEPS)} />
   else if (kind === 'career') body = <CareerShow step={last(CAREER_STEPS)} />
-  else body = <SqlShow step={last(SQL_STEPS)} />
+  else body = <DbchatShow step={last(DBCHAT_STEPS)} />
 
   return (
     <div className="stage__inner" style={{ position: 'absolute', inset: 0, transform: 'none', background: BG[kind] }}>

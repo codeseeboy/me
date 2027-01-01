@@ -1,3 +1,4 @@
 {
+  "redirects": [{ "source": "/work/sql-agent", "destination": "/work/dbchat", "permanent": true }],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

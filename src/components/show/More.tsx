@@ -338,60 +338,61 @@ export function CareerShow({ step }: { step: number }) {
 }
 
 /* ================================================================== *
- * SQL AI Agent, a question in English; schema, SQL, answer and chart out.
- * Four regions → a pie, per the agent's own chart rule (≤ 5 categories).
+ * DBChat, one question over two databases; query, answer and chart out.
+ * A real answer from its demo data. Four countries: a pie, per its own
+ * chart rule (up to 5 parts of a whole).
  * ================================================================== */
 
-export const SQL_STEPS = [900, 1000, 1200, 1000, 3600]
+export const DBCHAT_STEPS = [900, 1000, 1200, 1000, 3600]
 
 const PIE: [string, number, string][] = [
-  ['West', 34, '#22d3ee'],
-  ['North', 28, '#38bdf8'],
-  ['South', 22, '#818cf8'],
-  ['East', 16, '#64748b'],
+  ['Germany', 50, '#338ced'],
+  ['Brazil', 32, '#e76624'],
+  ['India', 22, '#00a888'],
+  ['Japan', 16, '#d28e05'],
 ]
+const PIE_TOTAL = PIE.reduce((sum, [, v]) => sum + v, 0)
 
-export function SqlShow({ step }: { step: number }) {
+export function DbchatShow({ step }: { step: number }) {
   const on = at(step)
   let acc = 0
   const stops = PIE.map(([, v, c]) => {
-    const s = `${c} ${acc}% ${acc + v}%`
+    const from = (acc / PIE_TOTAL) * 100
     acc += v
-    return s
+    return `${c} ${from}% ${(acc / PIE_TOTAL) * 100}%`
   }).join(', ')
   return (
     <div className="sq">
       <div className="sq__top">
-        <strong>AI Data Agent</strong>
+        <strong>Ask your data</strong>
         <span>
-          Model <b>GPT-4o</b>
+          Model <b>Gemma 4 12B, local</b>
         </span>
       </div>
       <div className="sq__log">
-        <p className={cx('sq__you', 'sh', on(0) && 'is-on')}>Which region brought in the most sales last quarter?</p>
-        <span className={cx('sq__chip', 'sh', on(1) && 'is-on')}>Read schema · 6 tables · sales_data, orders, customer_data …</span>
+        <p className={cx('sq__you', 'sh', on(0) && 'is-on')}>How many tickets came from the customers of each country?</p>
+        <span className={cx('sq__chip', 'sh', on(1) && 'is-on')}>Queried 2 databases · helpdesk → r1 · shop → r2</span>
         <pre className={cx('sq__sql', 'sh', on(2) && 'is-on')}>
-          <span>SQL</span>
-          {`SELECT region, SUM(amount) AS total_sales
-FROM sales_data
-WHERE sale_date >= date_trunc('quarter', now()) - interval '3 months'
-  AND sale_date <  date_trunc('quarter', now())
-GROUP BY region
-ORDER BY total_sales DESC;`}
+          <span>Results, combined</span>
+          {`SELECT r2.country, SUM(r1.ticket_count) AS total_tickets
+FROM r1
+JOIN r2 ON r1.customer_id = r2.id
+GROUP BY r2.country
+ORDER BY total_tickets DESC`}
         </pre>
         <div className={cx('sq__ans', 'sh', on(3) && 'is-on')}>
-          <p>The West led last quarter with 34% of sales, ahead of the North at 28%.</p>
+          <p>Germany has the most tickets, 50, followed by Brazil with 32.</p>
           <div className={cx('sq__chart', on(4) && 'is-on')}>
             <span className="sq__pie" style={{ background: `conic-gradient(${stops})` }} />
             <ul>
               {PIE.map(([n, v, c]) => (
                 <li key={n}>
                   <i style={{ background: c }} />
-                  {n} <b>{v}%</b>
+                  {n} <b>{v}</b>
                 </li>
               ))}
             </ul>
-            <em>Pie · 4 regions</em>
+            <em>Pie · 4 countries</em>
           </div>
         </div>
       </div>
