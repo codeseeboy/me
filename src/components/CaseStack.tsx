@@ -195,7 +195,7 @@ export default function CaseStack() {
         <CasePanel key={c.slug} c={c} place={placeOf(i, front)} />
       ))}
 
-      {/* The index down the right edge: where you are in the eleven, and a way to jump.
+      {/* The index down the right edge: where you are in the list, and a way to jump.
           Portalled to the body: as a child of the stack it forced a layout on every scroll frame. */}
       {createPortal(
       <nav className={`stack-rail${inView ? ' is-on' : ''}`} aria-label="Projects">

@@ -22,6 +22,8 @@ import {
   HealthShow,
   DBCHAT_STEPS,
   DbchatShow,
+  KHATA_STEPS,
+  KhataShow,
   TRUST_STEPS,
   TrustShow,
 } from '../src/components/show/More'
@@ -36,7 +38,7 @@ import '../src/components/show/more.css'
  *   npx remotion still remotion/index.ts Ring public/ring/non8.jpg --props='{"kind":"non8"}'
  */
 
-export type RingKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat'
+export type RingKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat' | 'khata'
 
 const last = (a: number[]) => a.length - 1
 
@@ -52,6 +54,7 @@ const BG: Record<RingKind, string> = {
   formula: '#0a0e1a',
   career: '#f8fafc',
   dbchat: '#171d1c',
+  khata: '#f4f6f1',
 }
 
 /* Portrait versions of the landscape screens: the side panels step aside. */
@@ -74,7 +77,7 @@ const CSS = `
 .rc--uf .uf { inset: 0; }
 .rc--uf .uf__track { display: none; }
 .rc--uf .uf__phone { left: 42px; top: 20px; transform: scale(1.3); transform-origin: 0 0; }
-.rc--cw .cw, .rc--tl .tl, .rc--fl .fl, .rc--cc .cc, .rc--sq .sq { inset: 0; border-radius: 0; box-shadow: none; }
+.rc--cw .cw, .rc--tl .tl, .rc--fl .fl, .rc--cc .cc, .rc--sq .sq, .rc--bk .bk { inset: 0; border-radius: 0; box-shadow: none; }
 .rc--cw .cw__side { display: none; }
 .rc--cw .cw__body { grid-template-columns: minmax(0, 1fr); }
 .rc--cw .cw__cols { grid-template-columns: minmax(0, 1fr); }
@@ -86,6 +89,8 @@ const CSS = `
 .rc--cc .cc { grid-template-columns: minmax(0, 1fr); }
 .rc--cc .cc__side { display: none; }
 .rc--cc .cc__main { justify-content: center; }
+.rc--bk .bk__body { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 28px; }
+.rc--bk .bk__cover span + span { display: none; }
 .rc--hs .hs { inset: 0; }
 .rc--hs .hs__card { display: none; }
 .rc--hs .hs__phone { left: 41px; top: 34px; transform: scale(1.3); transform-origin: 0 0; }
@@ -103,6 +108,7 @@ const CLS: Record<RingKind, string> = {
   formula: 'rc--fl',
   career: 'rc--cc',
   dbchat: 'rc--sq',
+  khata: 'rc--bk',
 }
 
 export function RingCard({ kind }: { kind: RingKind }) {
@@ -117,6 +123,7 @@ export function RingCard({ kind }: { kind: RingKind }) {
   else if (kind === 'health') body = <HealthShow step={last(HEALTH_STEPS)} />
   else if (kind === 'formula') body = <FormulaShow step={last(FORMULA_STEPS)} />
   else if (kind === 'career') body = <CareerShow step={last(CAREER_STEPS)} />
+  else if (kind === 'khata') body = <KhataShow step={last(KHATA_STEPS)} />
   else body = <DbchatShow step={last(DBCHAT_STEPS)} />
 
   return (

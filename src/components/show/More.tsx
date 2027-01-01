@@ -399,3 +399,82 @@ ORDER BY total_tickets DESC`}
     </div>
   )
 }
+
+/* ================================================================== *
+ * Bolke Khata, one udhaar entry spoken in Marathi, said back, confirmed
+ * and written. The demo shop's own customers and balances; Munim's lines
+ * are what the app's code says for this entry.
+ * ================================================================== */
+
+export const KHATA_STEPS = [1300, 1300, 1700, 1000, 3600]
+
+const KHATA_ROWS: [string, number][] = [
+  ['Ganesh Kulkarni', 1400],
+  ['Suresh Sharma', 1250],
+  ['सुनीता पाटील', 275],
+  ['Ramesh Sharma', 220],
+  ['Deshpande Kaku', 65],
+]
+const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
+
+export function KhataShow({ step }: { step: number }) {
+  const on = at(step)
+  const written = on(4) ? 350 : 0
+  const total = KHATA_ROWS.reduce((sum, [, v]) => sum + v, written)
+  const [status, mic] = on(4) ? ['मुनीम बोलत आहे', 'is-speaking'] : step === 1 ? ['ऐकलं, थांबा…', ''] : step === 2 ? ['मुनीम बोलत आहे', 'is-speaking'] : ['ऐकत आहे, बोला', '']
+  return (
+    <div className="bk" lang="mr">
+      <div className="bk__cover">
+        <strong>Om Sai Kirana</strong>
+        <span>
+          एकूण बाकी <b>{rupees(total)}</b>
+        </span>
+        <span>
+          आज उधार <b>{rupees(written)}</b>
+        </span>
+      </div>
+      <div className="bk__body">
+        <div className="bk__stage">
+          <p className={cx('bk__owner', 'sh', on(0) && 'is-on')}>सुनीता ताईंना साडेतीनशे उधार लिहा</p>
+          <p className={cx('bk__munim', 'sh', on(2) && 'is-on')}>सुनीता पाटील, तीनशे पन्नास रुपये उधार. लिहू का?</p>
+          {on(3) ? (
+            <>
+              <p className={cx('bk__owner', 'sh', 'is-on')}>हो, लिहा</p>
+              <p className={cx('bk__munim', 'sh', on(4) && 'is-on')}>लिहिलं. आता सहाशे पंचवीस रुपये बाकी.</p>
+            </>
+          ) : (
+            <div className={cx('bk__slip', 'sh', on(1) && 'is-on')}>
+              <em>उधार</em>
+              <b>₹350</b>
+              <span>सुनीता पाटील</span>
+              <div>
+                <i>✓ बरोबर</i>
+                <i>✗ रद्द</i>
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="bk__khata">
+          <em>खाते</em>
+          {KHATA_ROWS.map(([name, due]) => {
+            const isNew = on(4) && due === 275
+            return (
+              <p key={name} className={isNew ? 'is-new' : undefined}>
+                {name} <b>{rupees(isNew ? due + written : due)}</b>
+              </p>
+            )
+          })}
+        </div>
+      </div>
+      <div className="bk__dock">
+        <span className={cx('bk__mic', mic)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+          </svg>
+        </span>
+        <strong>{status}</strong>
+      </div>
+    </div>
+  )
+}

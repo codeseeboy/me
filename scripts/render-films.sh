@@ -26,5 +26,5 @@ poster PgFilm privacy-guardian 345
 poster LiveFilm live-desktop 588
 poster MedFilm mediator 900
 
-for k in non8 guardian mediator desk civic clause trust health formula career dbchat; do card "$k"; done
+for k in non8 guardian mediator desk civic clause trust health formula career dbchat khata; do card "$k"; done
 echo "done"

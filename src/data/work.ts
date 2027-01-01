@@ -9,7 +9,7 @@
 export type TitleStyle = 'editorial' | 'display'
 
 /** What the media column draws: a live, animated rendering of the product. */
-export type MediaKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat'
+export type MediaKind = 'non8' | 'guardian' | 'mediator' | 'desk' | 'civic' | 'clause' | 'trust' | 'health' | 'formula' | 'career' | 'dbchat' | 'khata'
 
 export interface StoryVisual {
   kind: 'flow' | 'layers' | 'metrics' | 'list' | 'quote'
@@ -752,6 +752,82 @@ export const CASES: CaseStudy[] = [
     stack: ['Python', 'FastAPI', 'SQLGlot', 'PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB', 'Ollama', 'React', 'TypeScript', 'Docker'],
     links: [],
   },
+  {
+    slug: 'bolke-khata',
+    num: '12',
+    brand: 'Bolke Khata',
+    accent: '#a3101c',
+    title: ['Say It, and the', 'Khata Writes Itself'],
+    titleStyle: 'editorial',
+    tags: ['#Voice-agent', '#Marathi', '#Gemini'],
+    what:
+      'A voice bookkeeper for small shops. The owner says who took what on credit, with both hands busy; Munim says the entry back, waits for a yes, and writes it in the khata.',
+    media: 'khata',
+    meta: [
+      { k: 'Type', v: 'Voice agent · 2026' },
+      { k: 'Role', v: 'Built end to end' },
+      { k: 'Stack', v: 'TypeScript · Gemini · ElevenLabs' },
+    ],
+    intro:
+      'is a voice munim for shops that keep their udhaar in a notebook. He understands Marathi, Hindi and English, mixed in one sentence, and answers in a Marathi voice the owner picks by ear.',
+    story: [
+      {
+        kicker: 'Never trust the model with money',
+        body: [
+          'The models listen and fill in a form. Tested code decides, keeps the khata and writes every sentence Munim says, so he cannot name a balance the khata does not have. Nothing is saved until the owner has heard the entry and says yes.',
+        ],
+        visual: {
+          kind: 'flow',
+          items: [{ k: 'Speak' }, { k: 'Two models listen' }, { k: 'Code checks' }, { k: 'Said back' }, { k: 'Yes' }, { k: 'Khata' }],
+        },
+      },
+      {
+        kicker: 'Two models hear every sentence',
+        body: [
+          'One knows the shop. The other knows nothing and only writes down the words. An amount, udhaar or jama, and a yes count only if those words support them. The reason came from testing: given nothing but shop noise, the model that knew an entry was waiting “heard” a yes 12 times out of 12.',
+        ],
+        visual: {
+          kind: 'layers',
+          layers: [
+            { label: 'Listen', nodes: ['Gemini · knows the shop', 'Gemini · only the words'] },
+            { label: 'Decide, in code', nodes: ['Numbers', 'Names', 'Udhaar or jama', 'Yes or no'] },
+            { label: 'Speak', nodes: ['ElevenLabs · 6 voices'] },
+          ],
+        },
+      },
+      {
+        kicker: 'Tested in noise, failures kept',
+        body: [
+          '25 scripted shop conversations run against the real models: typed, spoken, and spoken over shop noise. On the final code, a round of each passed in full, and every earlier run is published, including the bad ones. Voices and noise are synthetic; no real shop has tried it yet.',
+        ],
+        visual: {
+          kind: 'metrics',
+          items: [
+            { k: '25/25', v: 'passed over shop noise' },
+            { k: '96%', v: 'passed in 34 full runs' },
+            { k: '314', v: 'unit tests' },
+          ],
+        },
+      },
+      {
+        kicker: 'Made for a busy counter',
+        body: [
+          'Spoken numbers are worked out in code: साडेतीनशे is 350, पावणेदोनशे is 175. When a name fits two customers, or nobody said udhaar or jama, Munim asks instead of guessing.',
+        ],
+        visual: {
+          kind: 'list',
+          items: [
+            { k: 'The khata', v: 'stays on the phone' },
+            { k: 'The server', v: 'stores nothing' },
+            { k: 'Reminders', v: 'ready for WhatsApp' },
+            { k: 'First sound of the answer', v: '2.8 s, median' },
+          ],
+        },
+      },
+    ],
+    stack: ['TypeScript', 'React', 'Node.js', 'Gemini', 'Vertex AI', 'ElevenLabs', 'Docker', 'Cloud Run'],
+    links: [{ label: 'GitHub', href: 'https://github.com/codeseeboy/bolke-khata' }],
+  },
 ]
 
 export const caseBySlug = (slug: string) => CASES.find((c) => c.slug === slug)
@@ -781,4 +857,5 @@ export const RING: RingCard[] = [
   { name: 'FormuLab', img: '/ring/formula.jpg' },
   { name: 'CareerCraft AI', img: '/ring/career.jpg' },
   { name: 'DBChat', img: '/ring/dbchat.jpg' },
+  { name: 'Bolke Khata', img: '/ring/khata.jpg' },
 ]

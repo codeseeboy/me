@@ -13,6 +13,8 @@ import {
   HealthShow,
   DBCHAT_STEPS,
   DbchatShow,
+  KHATA_STEPS,
+  KhataShow,
   TRUST_STEPS,
   TrustShow,
 } from './More'
@@ -300,6 +302,7 @@ export const SIZE: Record<ShowKind, [number, number]> = {
   formula: [880, 560],
   career: [880, 560],
   dbchat: [880, 560],
+  khata: [880, 560],
 }
 
 const DURATIONS: Record<ShowKind, number[]> = {
@@ -315,6 +318,7 @@ const DURATIONS: Record<ShowKind, number[]> = {
   formula: FORMULA_STEPS,
   career: CAREER_STEPS,
   dbchat: DBCHAT_STEPS,
+  khata: KHATA_STEPS,
 }
 
 /** One mockup frozen at a given step, for the scroll-driven stories on the product pages. */
@@ -342,6 +346,8 @@ export function ShowAt({ kind, step }: { kind: ShowKind; step: number }) {
       return <CareerShow step={step} />
     case 'dbchat':
       return <DbchatShow step={step} />
+    case 'khata':
+      return <KhataShow step={step} />
     default:
       return <Civic step={step} />
   }
@@ -364,6 +370,7 @@ export const CROP: Partial<Record<ShowKind, [number, number, number, number]>> =
   formula: [190, 0, 690, 560],
   career: [170, 0, 710, 560],
   dbchat: [0, 0, 880, 560],
+  khata: [0, 0, 480, 560],
 }
 
 /**
@@ -412,6 +419,7 @@ const CAPTIONS: Record<ShowKind, string[]> = {
   formula: ['A chemist asks a question', 'Sources found', 'Answered, with its sources', 'Marked for validation before lab use'],
   career: ['Résumé uploaded', 'Scored for applicant tracking', 'What the role still needs', 'A roadmap to get there', 'Matching jobs'],
   dbchat: ['A question in plain English', 'Queries both databases', 'Combines the results', 'Answers in a sentence', 'Charts the result'],
+  khata: ['“350 on credit for Sunita”, in Marathi', 'Two models agree on name and amount', 'Munim says it back: shall I write it?', 'The owner says yes', 'Written: she now owes ₹625'],
 }
 
 export default function Showcase({ kind, live }: { kind: ShowKind; live: boolean }) {

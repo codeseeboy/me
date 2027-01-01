@@ -1198,3 +1198,205 @@
   font-style: normal;
   color: #9fadaa;
 }
+
+/* ================================================================== */
+/* Bolke Khata, a bahi khata: red cloth, white stitch, ruled paper    */
+/* ================================================================== */
+
+.bk {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f4f6f1;
+  font-family: Mukta, 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, sans-serif;
+  color: #1b2342;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 45%);
+}
+
+.bk em {
+  font-style: normal;
+}
+
+.bk__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 24px 24px;
+  background: #a3101c;
+  color: #fff;
+}
+
+.bk__cover::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 8px;
+  border-bottom: 2px dashed rgb(255 255 255 / 75%);
+}
+
+.bk__cover strong {
+  flex: 1;
+  font-size: 23px;
+}
+
+.bk__cover span {
+  font-size: 13px;
+}
+
+.bk__cover b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
+  min-height: 0;
+  padding: 18px 24px;
+}
+
+.bk__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bk__owner,
+.bk__munim {
+  max-width: 92%;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.bk__owner {
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+  background: #1b2342;
+  color: #fff;
+}
+
+.bk__munim {
+  border: 1px solid #ccd5e6;
+  border-bottom-left-radius: 3px;
+  background: #fff;
+}
+
+.bk__slip {
+  display: grid;
+  width: 100%;
+  padding: 10px 16px 14px;
+  border: 2px solid #1b2342;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.bk__slip em,
+.bk__slip b {
+  font-weight: 700;
+  color: #b3121f;
+}
+
+.bk__slip b {
+  font-size: 46px;
+  line-height: 1.05;
+}
+
+.bk__slip > span {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.bk__slip div {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.bk__slip i {
+  padding: 8px;
+  border: 1.5px solid #1b2342;
+  border-radius: 8px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bk__slip i:first-child {
+  border-color: #1b6b45;
+  background: #1b6b45;
+  color: #fff;
+}
+
+.bk__khata em {
+  font-weight: 700;
+  color: #565e7c;
+}
+
+.bk__khata p {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 8px;
+  border-bottom: 1px solid #ccd5e6;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.6s;
+}
+
+.bk__khata p.is-new {
+  background: #fff1c9;
+}
+
+.bk__khata b {
+  color: #b3121f;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk__dock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  border-top: 1px solid #ccd5e6;
+  background: #fff;
+  font-size: 18px;
+}
+
+.bk__mic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #1b6b45;
+  color: #fff;
+  outline: 2px dashed rgb(255 255 255 / 70%);
+  outline-offset: -6px;
+  transition: background 0.4s;
+}
+
+.bk__mic.is-speaking {
+  background: #1b2342;
+}
+
+.bk__mic svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.bk__mic rect {
+  fill: currentColor;
+}
